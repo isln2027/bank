@@ -14,9 +14,10 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        schema_update:
-          create_namespaces: true
         default_schema: account
+      jakarta:
+        persistence:
+          create-database-schemas: true
 
   logging:
     level:
