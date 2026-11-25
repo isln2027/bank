@@ -1,12 +1,14 @@
 package org.isln.contract;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
 import org.isln.AccountService;
 import org.isln.model.Account;
 import org.junit.jupiter.api.BeforeEach;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -30,12 +32,37 @@ public abstract class BaseAccountsContractTest {
     @BeforeEach
     void setup() {
         RestAssuredMockMvc.mockMvc(mockMvc);
-        when(accountService.findById(123L)).thenReturn(
+        when(accountService.findByLogin("a_nanas")).thenReturn(
                 new Account()
                         .setId(123L)
                         .setLogin("a_nanas")
                         .setFirstName("Ананасий")
                         .setSecondName("Абрикосов")
+                        .setBalance(new BigDecimal(10000))
+        );
+        when(accountService.findAll()).thenReturn(
+                List.of(
+                        new Account()
+                                .setId(123L)
+                                .setLogin("a_nanas")
+                                .setFirstName("Ананасий")
+                                .setSecondName("Абрикосов")
+                                .setBalance(new BigDecimal(10000)),
+                        new Account()
+                                .setId(456L)
+                                .setLogin("m_andarin")
+                                .setFirstName("Апельсиний")
+                                .setSecondName("Мандаринов")
+                                .setBalance(new BigDecimal(20000))
+                )
+        );
+        when(accountService.update(Mockito.any())
+        ).thenReturn(
+                new Account()
+                        .setId(123L)
+                        .setLogin("a_nanas")
+                        .setFirstName("Арбузий")
+                        .setSecondName("Абрикосович")
                         .setBalance(new BigDecimal(10000))
         );
     }

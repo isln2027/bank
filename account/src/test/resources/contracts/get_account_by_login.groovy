@@ -3,12 +3,12 @@ package contracts
 import org.springframework.cloud.contract.spec.Contract
 
 Contract.make {
-    description 'Get account by id'
+    description 'Get account by login'
     name 'get_account_by_id'
 
     request {
         method GET()
-        url '/accounts/123'
+        url '/accounts/a_nanas'
 //        headers {
 //            header 'Authorization', value(
 //                    consumer(regex('Bearer\\s+.+')),
