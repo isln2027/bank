@@ -5,8 +5,9 @@ import java.util.List;
 
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
-import org.isln.account.service.AccountService;
+import org.isln.account.exception.InsufficientFundsException;
 import org.isln.account.model.Account;
+import org.isln.account.service.AccountService;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
@@ -73,5 +76,10 @@ public abstract class BaseAccountsContractTest {
                         .setSecondName("Абрикосович")
                         .setBalance(new BigDecimal(10000))
         );
+        doThrow(InsufficientFundsException.class)
+                .when(accountService).updateBalance(
+                        Mockito.anyLong(),
+                        argThat(delta -> delta.compareTo(new BigDecimal(0)) < 0)
+                );
     }
 }

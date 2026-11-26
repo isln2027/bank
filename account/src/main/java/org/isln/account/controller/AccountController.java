@@ -47,7 +47,7 @@ public class AccountController {
     }
 
     @PutMapping("/accounts/balance")
-    public void updateBalance(BalanceUpdateDto balanceUpdate) {
+    public void updateBalance(@RequestBody BalanceUpdateDto balanceUpdate) {
         accountService.updateBalance(balanceUpdate.getId(), balanceUpdate.getDelta());
     }
 
