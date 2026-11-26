@@ -1,4 +1,4 @@
-package org.isln;
+package org.isln.account;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,4 +1,4 @@
-package org.isln.dto;
+package org.isln.account.dto;
 
 import java.math.BigDecimal;
 

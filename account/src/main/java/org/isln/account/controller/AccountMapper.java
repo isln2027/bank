@@ -1,9 +1,9 @@
-package org.isln.controller;
+package org.isln.account.controller;
 
-import org.isln.dto.AccountDto;
-import org.isln.dto.AccountUpdateDto;
-import org.isln.dto.PublicAccountDto;
-import org.isln.model.Account;
+import org.isln.account.dto.AccountDto;
+import org.isln.account.dto.AccountUpdateDto;
+import org.isln.account.dto.PublicAccountDto;
+import org.isln.account.model.Account;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 

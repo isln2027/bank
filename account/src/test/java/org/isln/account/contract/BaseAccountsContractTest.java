@@ -1,12 +1,12 @@
-package org.isln.contract;
+package org.isln.account.contract;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
-import org.isln.AccountService;
-import org.isln.model.Account;
+import org.isln.account.service.AccountService;
+import org.isln.account.model.Account;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +32,15 @@ public abstract class BaseAccountsContractTest {
     @BeforeEach
     void setup() {
         RestAssuredMockMvc.mockMvc(mockMvc);
-        when(accountService.findByLogin("a_nanas")).thenReturn(
+        when(accountService.getByLogin("a_nanas")).thenReturn(
+                new Account()
+                        .setId(123L)
+                        .setLogin("a_nanas")
+                        .setFirstName("Ананасий")
+                        .setSecondName("Абрикосов")
+                        .setBalance(new BigDecimal(10000))
+        );
+        when(accountService.findById(123L)).thenReturn(
                 new Account()
                         .setId(123L)
                         .setLogin("a_nanas")
@@ -56,7 +64,7 @@ public abstract class BaseAccountsContractTest {
                                 .setBalance(new BigDecimal(20000))
                 )
         );
-        when(accountService.update(Mockito.any())
+        when(accountService.updateDetails(Mockito.any())
         ).thenReturn(
                 new Account()
                         .setId(123L)
