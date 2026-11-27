@@ -11,6 +11,8 @@ import org.isln.account.service.AccountService;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
@@ -24,8 +26,8 @@ import static org.mockito.Mockito.when;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("contract-test")
+@EnableAutoConfiguration(exclude = {DataSourceAutoConfiguration.class})
 public abstract class BaseAccountsContractTest {
-
     @Autowired
     protected MockMvc mockMvc;
 

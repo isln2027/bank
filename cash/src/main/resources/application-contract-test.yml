@@ -1,0 +1,12 @@
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          accountClient:
+            url: http://localhost:8085
+logging:
+  level:
+    org.springframework.cloud.contract: DEBUG
+    com.github.tomakehurst.wiremock: DEBUG
+    org.apache.http.wire: DEBUG
