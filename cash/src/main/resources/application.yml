@@ -1,5 +1,5 @@
 server:
-  port: 8082
+  port: 8182
 account:
   api:
-    path: http://localhost:8080/accounts
+    path: http://localhost:8180/accounts

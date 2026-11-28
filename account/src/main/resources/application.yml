@@ -1,11 +1,11 @@
 server:
-  port : ${ACCOUNT_PORT:8080}
+  port : 8180
 
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bank}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:postgres}
+    url: jdbc:postgresql://localhost:5432/bank
+    username: postgres}
+    password: postgres
     driver-class-name=com: org.postgresql.Driver
   jpa:
     hibernate:
