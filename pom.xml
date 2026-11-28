@@ -30,6 +30,7 @@
         <junit.version>6.1.3</junit.version>
         <spring-cloud-contract.version>5.0.3</spring-cloud-contract.version>
 
+        <account.api.spec>${maven.multiModuleProjectDirectory}/account-api-spec.yml</account.api.spec>
         <notification.api.spec>${maven.multiModuleProjectDirectory}/notification-api-spec.yml</notification.api.spec>
     </properties>
     <dependencies>

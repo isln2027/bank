@@ -1,14 +1,13 @@
 package org.isln.account.service;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import org.isln.account.dto.AccountUpdateDto;
 import org.isln.account.exception.AccountNotFoundException;
 import org.isln.account.model.Account;
+import org.isln.account.model.AccountUpdateDto;
 import org.isln.account.repository.AccountRepository;
 import org.springframework.stereotype.Service;
 
@@ -30,7 +29,7 @@ public class AccountService {
         return repository.findAll();
     }
 
-    public void updateBalance(Long id, BigDecimal delta) {
+    public void updateBalance(Long id, Long delta) {
         Account account = findById(id);
         account.updateBalance(delta);
     }

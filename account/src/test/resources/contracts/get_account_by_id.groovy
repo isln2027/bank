@@ -8,7 +8,7 @@ Contract.make {
 
     request {
         method GET()
-        url '/accounts?id=123'
+        url '/accounts/123'
 //        headers {
 //            header 'Authorization', value(
 //                    consumer(regex('Bearer\\s+.+')),

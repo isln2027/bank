@@ -4,12 +4,13 @@ import java.util.List;
 
 import lombok.RequiredArgsConstructor;
 
-import org.isln.account.dto.AccountDto;
-import org.isln.account.dto.AccountUpdateDto;
-import org.isln.account.dto.BalanceUpdateDto;
-import org.isln.account.dto.PublicAccountDto;
+import org.isln.account.api.AccountsApi;
 import org.isln.account.exception.AccountNotFoundException;
 import org.isln.account.exception.InsufficientFundsException;
+import org.isln.account.model.AccountDto;
+import org.isln.account.model.AccountUpdateDto;
+import org.isln.account.model.BalanceUpdateDto;
+import org.isln.account.model.PublicAccountDto;
 import org.isln.account.service.AccountService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -22,33 +23,34 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-public class AccountController {
+public class AccountController implements AccountsApi {
     private final AccountService accountService;
     private final AccountMapper mapper;
 
-    @GetMapping(path = "/accounts", params = "login")
-    public AccountDto findByLogin(@RequestParam String login) {
-        return mapper.map(accountService.getByLogin(login));
+    @GetMapping(path = "/accounts/find")
+    public ResponseEntity<AccountDto> getAccountByLogin(@RequestParam String login) {
+        return ResponseEntity.ok(mapper.map(accountService.getByLogin(login)));
     }
 
-    @GetMapping(path = "/accounts", params = "id")
-    public AccountDto findById(@RequestParam Long id) {
-        return mapper.map(accountService.findById(id));
+    @GetMapping(path = "/accounts/{id}")
+    public ResponseEntity<AccountDto> getAccount(@PathVariable Long id) {
+        return ResponseEntity.ok(mapper.map(accountService.findById(id)));
     }
 
     @GetMapping("/accounts")
-    public List<PublicAccountDto> findAccounts() {
-        return accountService.findAll().stream().map(mapper::mapToPublic).toList();
+    public ResponseEntity<List<PublicAccountDto>> getAccounts() {
+        return ResponseEntity.ok(accountService.findAll().stream().map(mapper::mapToPublic).toList());
     }
 
     @PutMapping("/accounts")
-    public AccountDto updateDetails(@RequestBody AccountUpdateDto accountUpdate) {
-        return mapper.map(accountService.updateDetails(accountUpdate));
+    public ResponseEntity<AccountDto> updateAccountDetails(@RequestBody AccountUpdateDto accountUpdate) {
+        return ResponseEntity.ok(mapper.map(accountService.updateDetails(accountUpdate)));
     }
 
     @PutMapping("/accounts/balance")
-    public void updateBalance(@RequestBody BalanceUpdateDto balanceUpdate) {
+    public ResponseEntity<Void> updateAccountBalance(@RequestBody BalanceUpdateDto balanceUpdate) {
         accountService.updateBalance(balanceUpdate.getId(), balanceUpdate.getDelta());
+        return ResponseEntity.ok().build();
     }
 
     @ExceptionHandler(AccountNotFoundException.class)

@@ -14,34 +14,34 @@ public class BalanceManagementTest {
     @Test
     public void balanceIncreasedTest() {
         Account account = new Account();
-        account.setBalance(new BigDecimal(100));
-        int delta = 5;
+        account.setBalance(100L);
+        long delta = 5L;
 
-        account.updateBalance(new BigDecimal(delta));
+        account.updateBalance(delta);
 
-        assertThat(account.getBalance().compareTo(new BigDecimal(105))).isEqualTo(0);
+        assertThat(account.getBalance().compareTo(105L)).isEqualTo(0);
     }
 
     @Test
     public void balanceDecreasedTest() {
         Account account = new Account();
-        account.setBalance(new BigDecimal(100));
-        int delta = -5;
+        account.setBalance(100L);
+        long delta = -5L;
 
-        account.updateBalance(new BigDecimal(delta));
+        account.updateBalance(delta);
 
-        assertThat(account.getBalance().compareTo(new BigDecimal(95))).isEqualTo(0);
+        assertThat(account.getBalance().compareTo(95L)).isEqualTo(0);
     }
 
 
     @Test
     public void balanceNotDecreasedWhenInsufficientFundsTest() {
         Account account = new Account();
-        account.setBalance(new BigDecimal(100));
-        int delta = -500;
+        account.setBalance(100L);
+        long delta = -500L;
 
-        assertThatThrownBy(() -> account.updateBalance(new BigDecimal(delta))).isInstanceOf(InsufficientFundsException.class);
+        assertThatThrownBy(() -> account.updateBalance(delta)).isInstanceOf(InsufficientFundsException.class);
 
-        assertThat(account.getBalance().compareTo(new BigDecimal(100))).isEqualTo(0);
+        assertThat(account.getBalance().compareTo(100L)).isEqualTo(0);
     }
 }

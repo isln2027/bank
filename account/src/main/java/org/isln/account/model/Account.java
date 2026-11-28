@@ -25,12 +25,12 @@ public class Account {
     private String login;
     private String firstName;
     private String secondName;
-    @Column(precision = 12, scale = 2)
-    private BigDecimal balance = new BigDecimal(0);
+    private Long balance = 0L;
+    private Long birthdate;
 
-    public void updateBalance(BigDecimal delta) {
-        BigDecimal newBalance = balance.add(delta);
-        if (newBalance.compareTo(new BigDecimal(0)) < 0) {
+    public void updateBalance(Long delta) {
+        long newBalance = balance + delta;
+        if (newBalance < 0) {
             throw new InsufficientFundsException();
         }
         this.setBalance(newBalance);

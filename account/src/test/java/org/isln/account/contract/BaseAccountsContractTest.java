@@ -1,6 +1,5 @@
 package org.isln.account.contract;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
@@ -43,7 +42,7 @@ public abstract class BaseAccountsContractTest {
                         .setLogin("a_nanas")
                         .setFirstName("Ананасий")
                         .setSecondName("Абрикосов")
-                        .setBalance(new BigDecimal(10000))
+                        .setBalance(10000L)
         );
         when(accountService.findById(123L)).thenReturn(
                 new Account()
@@ -51,7 +50,7 @@ public abstract class BaseAccountsContractTest {
                         .setLogin("a_nanas")
                         .setFirstName("Ананасий")
                         .setSecondName("Абрикосов")
-                        .setBalance(new BigDecimal(10000))
+                        .setBalance(10000L)
         );
         when(accountService.findAll()).thenReturn(
                 List.of(
@@ -60,13 +59,13 @@ public abstract class BaseAccountsContractTest {
                                 .setLogin("a_nanas")
                                 .setFirstName("Ананасий")
                                 .setSecondName("Абрикосов")
-                                .setBalance(new BigDecimal(10000)),
+                                .setBalance(10000L),
                         new Account()
                                 .setId(456L)
                                 .setLogin("m_andarin")
                                 .setFirstName("Апельсиний")
                                 .setSecondName("Мандаринов")
-                                .setBalance(new BigDecimal(20000))
+                                .setBalance(20000L)
                 )
         );
         when(accountService.updateDetails(Mockito.any())
@@ -76,12 +75,12 @@ public abstract class BaseAccountsContractTest {
                         .setLogin("a_nanas")
                         .setFirstName("Арбузий")
                         .setSecondName("Абрикосович")
-                        .setBalance(new BigDecimal(10000))
+                        .setBalance(10000L)
         );
         doThrow(InsufficientFundsException.class)
                 .when(accountService).updateBalance(
                         Mockito.anyLong(),
-                        argThat(delta -> delta.compareTo(new BigDecimal(0)) < 0)
+                        argThat(r -> r < 0)
                 );
     }
 }
