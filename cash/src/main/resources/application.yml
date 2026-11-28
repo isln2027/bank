@@ -1,3 +1,5 @@
+server:
+  port: 8082
 account:
   api:
     path: http://localhost:8080/accounts
