@@ -17,6 +17,7 @@
         <module>ui</module>
         <module>account</module>
         <module>cash</module>
+        <module>transfer</module>
     </modules>
 
     <properties>
