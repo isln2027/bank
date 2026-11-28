@@ -5,8 +5,9 @@ import java.math.BigDecimal;
 import feign.FeignException;
 
 import org.assertj.core.api.Assertions;
-import org.isln.cash.client.account.AccountClient;
-import org.isln.cash.client.account.BalanceUpdateDto;
+import org.isln.cash.client.AccountClient;
+import org.isln.cash.client.BalanceUpdateDto;
+import org.isln.cash.exception.InsufficientFundsException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,6 +36,6 @@ class AccountsClientContractTest {
     void balanceUpdateFailed() {
         Assertions.assertThatThrownBy(
                 () -> accountsClient.updateBalance(new BalanceUpdateDto().setId(123L).setDelta(new BigDecimal(-1000)))
-        ).isInstanceOf(FeignException.UnprocessableEntity.class);
+        ).isInstanceOf(InsufficientFundsException.class);
     }
 }

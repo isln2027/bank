@@ -1,10 +1,6 @@
-spring:
-  cloud:
-    openfeign:
-      client:
-        config:
-          accountClient:
-            url: http://localhost:8085
+account:
+  api:
+    path: http://localhost:8085/accounts
 logging:
   level:
     org.springframework.cloud.contract: DEBUG

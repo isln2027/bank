@@ -1,4 +1,4 @@
-package org.isln.cash.client.account;
+package org.isln.cash.client;
 
 import java.math.BigDecimal;
 

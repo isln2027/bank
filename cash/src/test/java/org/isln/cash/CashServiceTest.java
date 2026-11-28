@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 
 import tools.jackson.databind.json.JsonMapper;
 
-import org.isln.cash.client.account.AccountClient;
-import org.isln.cash.client.account.BalanceUpdateDto;
+import org.isln.cash.client.AccountClient;
+import org.isln.cash.client.BalanceUpdateDto;
 import org.isln.cash.controller.CashAction;
 import org.isln.cash.controller.CashActionRequest;
 import org.junit.jupiter.api.Test;
