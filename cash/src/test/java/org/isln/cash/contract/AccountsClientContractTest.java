@@ -2,11 +2,9 @@ package org.isln.cash.contract;
 
 import java.math.BigDecimal;
 
-import feign.FeignException;
-
 import org.assertj.core.api.Assertions;
+import org.isln.account.model.BalanceUpdateDto;
 import org.isln.cash.client.AccountClient;
-import org.isln.cash.client.BalanceUpdateDto;
 import org.isln.cash.exception.InsufficientFundsException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,14 +26,14 @@ class AccountsClientContractTest {
     @Test
     void balanceUpdatedSuccessfully() {
         Assertions.assertThatCode(
-                () -> accountsClient.updateBalance(new BalanceUpdateDto().setId(123L).setDelta(new BigDecimal(100)))
+                () -> accountsClient.updateBalance(new BalanceUpdateDto().id(123L).delta(100L))
         ).doesNotThrowAnyException();
     }
 
     @Test
     void balanceUpdateFailed() {
         Assertions.assertThatThrownBy(
-                () -> accountsClient.updateBalance(new BalanceUpdateDto().setId(123L).setDelta(new BigDecimal(-1000)))
+                () -> accountsClient.updateBalance(new BalanceUpdateDto().id(123L).delta(-1000L))
         ).isInstanceOf(InsufficientFundsException.class);
     }
 }

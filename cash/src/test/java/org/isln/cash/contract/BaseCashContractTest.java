@@ -1,7 +1,5 @@
 package org.isln.cash.contract;
 
-import java.math.BigDecimal;
-
 import feign.FeignException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
@@ -34,9 +32,10 @@ public abstract class BaseCashContractTest {
                 .when(cashService)
                 .perform(
                         Mockito.argThat(
-                                r -> r.action() == CashAction.WITHDRAW
-                                        && r.amount() != null
-                                        && new BigDecimal(1000).compareTo(r.amount()) == 0)
+                                request -> request.action() == CashAction.WITHDRAW
+                                        && request.amount() != null
+                                        && request.amount() == 1000
+                        )
                 );
     }
 }

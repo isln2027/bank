@@ -1,6 +1,6 @@
 account:
   api:
-    path: http://localhost:8085/accounts
+    path: http://localhost:8085
 logging:
   level:
     org.springframework.cloud.contract: DEBUG

@@ -1,11 +1,9 @@
 package org.isln.cash;
 
-import java.math.BigDecimal;
-
 import tools.jackson.databind.json.JsonMapper;
 
+import org.isln.account.model.BalanceUpdateDto;
 import org.isln.cash.client.AccountClient;
-import org.isln.cash.client.BalanceUpdateDto;
 import org.isln.cash.controller.CashAction;
 import org.isln.cash.controller.CashActionRequest;
 import org.junit.jupiter.api.Test;
@@ -40,14 +38,14 @@ public class CashServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
-                                        new CashActionRequest(1L, new BigDecimal(100), CashAction.DEPOSIT))
+                                        new CashActionRequest(1L, 100L, CashAction.DEPOSIT))
                         )
         ).andReturn();
 
         Mockito.verify(accountClient, times(1)).updateBalance(requestCaptor.capture());
         BalanceUpdateDto balanceUpdateDto = requestCaptor.getValue();
         assertThat(balanceUpdateDto.getId()).isEqualTo(1L);
-        assertThat(balanceUpdateDto.getDelta()).isEqualByComparingTo(new BigDecimal(100));
+        assertThat(balanceUpdateDto.getDelta()).isEqualByComparingTo(100L);
     }
 
     @Test
@@ -58,13 +56,13 @@ public class CashServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
-                                        new CashActionRequest(1L, new BigDecimal(100), CashAction.WITHDRAW))
+                                        new CashActionRequest(1L, 100L, CashAction.WITHDRAW))
                         )
         ).andReturn();
 
         Mockito.verify(accountClient, times(1)).updateBalance(requestCaptor.capture());
         BalanceUpdateDto balanceUpdateDto = requestCaptor.getValue();
         assertThat(balanceUpdateDto.getId()).isEqualTo(1L);
-        assertThat(balanceUpdateDto.getDelta()).isEqualByComparingTo(new BigDecimal(-100));
+        assertThat(balanceUpdateDto.getDelta()).isEqualTo(-100);
     }
 }
