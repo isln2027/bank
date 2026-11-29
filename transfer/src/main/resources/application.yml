@@ -2,4 +2,4 @@ server:
   port: 8181
 account:
   api:
-    path: http://localhost:8180/accounts
+    path: http://localhost:8180

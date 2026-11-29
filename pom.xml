@@ -31,6 +31,7 @@
         <spring-cloud-contract.version>5.0.3</spring-cloud-contract.version>
 
         <account.api.spec>${maven.multiModuleProjectDirectory}/account-api-spec.yml</account.api.spec>
+        <transfer.api.spec>${maven.multiModuleProjectDirectory}/transfer-api-spec.yml</transfer.api.spec>
         <notification.api.spec>${maven.multiModuleProjectDirectory}/notification-api-spec.yml</notification.api.spec>
     </properties>
     <dependencies>

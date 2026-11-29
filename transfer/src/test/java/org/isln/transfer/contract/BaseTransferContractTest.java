@@ -31,10 +31,6 @@ public abstract class BaseTransferContractTest {
 
         Mockito.doThrow(InsufficientFundsException.class)
                 .when(cashService)
-                .transfer(
-                        Mockito.argThat(
-                                r -> r.getAmount() != null
-                                        && new BigDecimal(1000).compareTo(r.getAmount()) == 0)
-                );
+                .transfer(Mockito.argThat(r -> r.getAmount() != null && 1000 == r.getAmount()));
     }
 }

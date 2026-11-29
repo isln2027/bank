@@ -1,12 +1,10 @@
 package org.isln.transfer.service;
 
-import java.math.BigDecimal;
-
 import lombok.RequiredArgsConstructor;
 
+import org.isln.account.model.BalanceUpdateDto;
 import org.isln.transfer.client.AccountClient;
-import org.isln.transfer.client.BalanceUpdateDto;
-import org.isln.transfer.controller.TransferRequest;
+import org.isln.transfer.model.TransferRequest;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,9 +14,9 @@ public class TransferService {
 
     public void transfer(TransferRequest request) {
         validate(request);
-        BigDecimal amount = request.getAmount();
-        accountClient.updateBalance(new BalanceUpdateDto().setId(request.getFrom()).setDelta(amount.negate()));
-        accountClient.updateBalance(new BalanceUpdateDto().setId(request.getTo()).setDelta(amount));
+        Long amount = request.getAmount();
+        accountClient.updateBalance(new BalanceUpdateDto().id(request.getFrom()).delta(-amount));
+        accountClient.updateBalance(new BalanceUpdateDto().id(request.getTo()).delta(amount));
     }
 
     private void validate(TransferRequest request) {

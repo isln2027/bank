@@ -5,9 +5,9 @@ import java.util.List;
 
 import tools.jackson.databind.json.JsonMapper;
 
+import org.isln.account.model.BalanceUpdateDto;
 import org.isln.transfer.client.AccountClient;
-import org.isln.transfer.client.BalanceUpdateDto;
-import org.isln.transfer.controller.TransferRequest;
+import org.isln.transfer.model.TransferRequest;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
@@ -40,7 +40,7 @@ public class TransferServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
-                                        new TransferRequest().setFrom(1L).setTo(2L).setAmount(new BigDecimal(100))
+                                        new TransferRequest().from(1L).to(2L).amount(100L)
                                 )
                         )
         ).andReturn();
@@ -50,9 +50,9 @@ public class TransferServiceTest {
         assertThat(balanceUpdates).hasSize(2);
         BalanceUpdateDto withdraw = balanceUpdates.getFirst();
         assertThat(withdraw.getId()).isEqualTo(1L);
-        assertThat(withdraw.getDelta()).isEqualByComparingTo(new BigDecimal(-100));
+        assertThat(withdraw.getDelta()).isEqualByComparingTo(-100L);
         BalanceUpdateDto deposit = balanceUpdates.get(1);
         assertThat(deposit.getId()).isEqualTo(2L);
-        assertThat(deposit.getDelta()).isEqualByComparingTo(new BigDecimal(100));
+        assertThat(deposit.getDelta()).isEqualByComparingTo(100L);
     }
 }

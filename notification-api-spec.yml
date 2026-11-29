@@ -19,8 +19,17 @@ paths:
       responses:
         '200':
           description: Успешный ответ
+        '404':
+          $ref: '#/components/responses/AccountNotFound'
+        '422':
+          $ref: '#/components/responses/InsufficientFunds'
 
 components:
+  responses:
+    AccountNotFound:
+      description: Аккаунт не найден
+    InsufficientFunds:
+      description: Недостаточно средств для выполнения операции
   schemas:
     BankEvent:
       type: object

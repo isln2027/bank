@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 
 
 import org.assertj.core.api.Assertions;
+import org.isln.account.model.BalanceUpdateDto;
 import org.isln.transfer.client.AccountClient;
-import org.isln.transfer.client.BalanceUpdateDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,14 +26,14 @@ class AccountsClientContractTest {
     @Test
     void balanceUpdatedSuccessfully() {
         Assertions.assertThatCode(
-                () -> accountsClient.updateBalance(new BalanceUpdateDto().setId(123L).setDelta(new BigDecimal(100)))
+                () -> accountsClient.updateBalance(new BalanceUpdateDto().id(123L).delta(100L))
         ).doesNotThrowAnyException();
     }
 
     @Test
     void balanceUpdateFailed() {
         Assertions.assertThatThrownBy(
-                () -> accountsClient.updateBalance(new BalanceUpdateDto().setId(123L).setDelta(new BigDecimal(-1000)))
+                () -> accountsClient.updateBalance(new BalanceUpdateDto().id(123L).delta(-1000L))
         );
     }
 }

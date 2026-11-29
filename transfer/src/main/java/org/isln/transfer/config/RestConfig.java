@@ -1,6 +1,8 @@
 package org.isln.transfer.config;
 
 
+import org.isln.account.ApiClient;
+import org.isln.account.client.AccountsApi;
 import org.isln.transfer.exception.AccountNotFoundException;
 import org.isln.transfer.exception.InsufficientFundsException;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +23,16 @@ public class RestConfig {
                 .baseUrl(accountApiBasePath)
                 .defaultStatusHandler(HttpStatusCode::is4xxClientError, accountCodeHandler())
                 .build();
+    }
+
+    @Bean
+    public ApiClient apiClient(RestClient restClient) {
+        return new ApiClient(restClient);
+    }
+
+    @Bean
+    public AccountsApi accountsApi(ApiClient apiClient) {
+        return new AccountsApi(apiClient);
     }
 
     private static RestClient.ResponseSpec.ErrorHandler accountCodeHandler() {

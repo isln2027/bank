@@ -2,22 +2,24 @@ package org.isln.transfer.controller;
 
 import lombok.RequiredArgsConstructor;
 
+import org.isln.transfer.api.TransferApi;
 import org.isln.transfer.exception.AccountNotFoundException;
 import org.isln.transfer.exception.InsufficientFundsException;
+import org.isln.transfer.model.TransferRequest;
 import org.isln.transfer.service.TransferService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-public class TransferController {
+public class TransferController implements TransferApi {
     private final TransferService cashService;
-    @PostMapping("/")
-    public void deposit(@RequestBody TransferRequest request) {
+
+    @Override
+    public ResponseEntity<Void> transfer(TransferRequest request) {
         cashService.transfer(request);
+        return ResponseEntity.ok().build();
     }
 
     @ExceptionHandler(AccountNotFoundException.class)
