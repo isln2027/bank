@@ -19,6 +19,6 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         default_schema: account
-    jakarta:
-      persistence:
-        create-database-schemas: true
+      jakarta:
+        persistence:
+          create-database-schemas: true

@@ -33,6 +33,7 @@
 
         <account.api.spec>${maven.multiModuleProjectDirectory}/account-api-spec.yml</account.api.spec>
         <transfer.api.spec>${maven.multiModuleProjectDirectory}/transfer-api-spec.yml</transfer.api.spec>
+        <cash.api.spec>${maven.multiModuleProjectDirectory}/cash-api-spec.yml</cash.api.spec>
         <notification.api.spec>${maven.multiModuleProjectDirectory}/notification-api-spec.yml</notification.api.spec>
     </properties>
     <dependencies>
@@ -79,6 +80,11 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-consul-discovery</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.1.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>

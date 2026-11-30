@@ -6,3 +6,6 @@ logging:
     org.springframework.cloud.contract: DEBUG
     com.github.tomakehurst.wiremock: DEBUG
     org.apache.http.wire: DEBUG
+spring:
+  config:
+    import: "optional:consul:"

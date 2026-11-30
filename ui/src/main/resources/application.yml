@@ -1,5 +1,8 @@
 spring:
   application:
     name: bank-ui
+  config:
+    import: "optional:consul:"
 server:
   port: 8081
+

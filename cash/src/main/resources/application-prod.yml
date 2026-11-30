@@ -7,8 +7,6 @@ spring:
         enabled: true
         defaultContext: application
         format: YAML
-  application:
-    name: cash
 
 server:
   port: 8182
