@@ -1,6 +1,4 @@
-package org.isln.cash;
-
-import java.math.BigDecimal;
+package org.isln.cash.service;
 
 import lombok.RequiredArgsConstructor;
 
