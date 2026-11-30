@@ -1,0 +1,18 @@
+spring:
+  config:
+    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+  cloud:
+    consul:
+      config:
+        enabled: true
+        defaultContext: application
+        format: YAML
+  application:
+    name: cash
+
+server:
+  port: 8182
+
+logging:
+  level:
+    root: INFO

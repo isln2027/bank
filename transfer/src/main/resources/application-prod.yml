@@ -1,0 +1,13 @@
+server:
+  port: 8181
+spring:
+  application:
+    name: transfer
+  config:
+    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+  cloud:
+    consul:
+      config:
+        enabled: true
+        defaultContext: application
+        format: YAML

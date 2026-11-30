@@ -1,12 +1,14 @@
 server:
-  port : 8180
+  port: 8180
 
 spring:
+  application:
+    name: account
   datasource:
     url: jdbc:postgresql://localhost:5432/bank
-    username: postgres}
+    username: postgres
     password: postgres
-    driver-class-name=com: org.postgresql.Driver
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,10 +17,6 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         default_schema: account
-      jakarta:
-        persistence:
-          create-database-schemas: true
-
-  logging:
-    level:
-      DEBUG
+    jakarta:
+      persistence:
+        create-database-schemas: true

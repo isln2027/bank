@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: account
+  config:
+    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+  cloud:
+    consul:
+      config:
+        enabled: true
+        defaultContext: application
+        format: YAML
+server:
+  port: 8180
+
+logging:
+  level:
+    root: INFO
