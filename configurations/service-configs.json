@@ -1,0 +1,27 @@
+[
+  {
+    "key": "config/account,prod/data",
+    "flags": 0,
+    "value": "c3ByaW5nOgogIGFwcGxpY2F0aW9uOgogICAgbmFtZTogYWNjb3VudAogIGNvbmZpZzoKICAgIGltcG9ydDogY29uc3VsOiR7Q09OU1VMX0hPU1Q6bG9jYWxob3N0fToke0NPTlNVTF9QT1JUOjg1MDB9CiAgY2xvdWQ6CiAgICBjb25zdWw6CiAgICAgIGNvbmZpZzoKICAgICAgICBlbmFibGVkOiB0cnVlCiAgICAgICAgZGVmYXVsdENvbnRleHQ6IGFwcGxpY2F0aW9uCiAgICAgICAgZm9ybWF0OiBZQU1MCnNlcnZlcjoKICBwb3J0OiA4MTgwCgpsb2dnaW5nOgogIGxldmVsOgogICAgcm9vdDogSU5GTw=="
+  },
+  {
+    "key": "config/cash,prod/data",
+    "flags": 0,
+    "value": "c2VydmVyOgogIHBvcnQ6IDgxODIKYWNjb3VudDoKICBhcGk6CiAgICBwYXRoOiBodHRwOi8vbG9jYWxob3N0OjgxODA="
+  },
+  {
+    "key": "config/gateway,prod/data",
+    "flags": 0,
+    "value": ""
+  },
+  {
+    "key": "config/transfer,prod/data",
+    "flags": 0,
+    "value": "c2VydmVyOgogIHBvcnQ6IDgxODEKYWNjb3VudDoKICBhcGk6CiAgICBwYXRoOiBodHRwOi8vbG9jYWxob3N0OjgxODA="
+  },
+  {
+    "key": "config/ui,prod/data",
+    "flags": 0,
+    "value": ""
+  }
+]
