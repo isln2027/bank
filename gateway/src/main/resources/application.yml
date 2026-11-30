@@ -3,24 +3,37 @@ server:
 
 spring:
   application:
-    name: bank-gateway
-
-#  security:
-#    oauth2:
-#      resourceserver:
-#        jwt:
-#          issuer-uri: http://localhost:8080/realms/bank-realm
+    name: gateway
+  config:
+    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
   cloud:
+    consul:
+      config:
+        enabled: true
+        defaultContext: application
+        format: YAML
     gateway:
       server:
         webflux:
           routes:
-            - id: transfer-service
-              uri: http://localhost:8082
+            - id: account-service
+              uri: lb://account
               predicates:
-                - Path=/transfers/**
-#              filters:
-#                - name: JwtTokenRelay
+                - Path=/accounts/**
+              filters:
+                - StripPrefix=1
+            - id: cash-service
+              uri: lb://cash
+              predicates:
+                - Path=/cash/**
+              filters:
+                - StripPrefix=1
+            - id: transfer-service
+              uri: lb://transfer
+              predicates:
+                - Path=/transfer/**
+              filters:
+                - StripPrefix=1
 
 management:
   endpoints:

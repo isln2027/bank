@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: account
+  config:
+    import: 'optional:consul:'
   datasource:
     url: jdbc:postgresql://localhost:5432/bank
     username: postgres
