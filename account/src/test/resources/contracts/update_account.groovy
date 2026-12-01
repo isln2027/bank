@@ -13,7 +13,7 @@ Contract.make {
         }
         url '/accounts'
         body(
-                id: 123,
+                login: "a_nanas",
                 firstName: 'Арбузий',
                 secondName: 'Абрикосович'
         )

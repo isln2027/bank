@@ -79,7 +79,7 @@ public abstract class BaseAccountsContractTest {
         );
         doThrow(InsufficientFundsException.class)
                 .when(accountService).updateBalance(
-                        Mockito.anyLong(),
+                        Mockito.anyString(),
                         argThat(r -> r < 0)
                 );
     }

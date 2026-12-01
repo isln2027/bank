@@ -26,11 +26,9 @@ components:
       type: object
       properties:
         from:
-          type: integer
-          format: int64
+          type: string
         to:
-          type: integer
-          format: int64
+          type: string
         amount:
           type: integer
           format: int64

@@ -14,7 +14,7 @@ import org.springframework.cloud.contract.spec.Contract
                 }
                 url '/'
                 body(
-                        id: 1,
+                        login: "a_nanas",
                         amount: 100,
                         action: 'WITHDRAW'
                 )
@@ -41,7 +41,7 @@ import org.springframework.cloud.contract.spec.Contract
                 }
                 url '/'
                 body(
-                        id: 1,
+                        login: "a_nanas",
                         amount: 1000,
                         action: 'WITHDRAW'
                 )

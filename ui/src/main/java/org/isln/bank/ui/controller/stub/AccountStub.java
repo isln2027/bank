@@ -1,6 +1,10 @@
 package org.isln.bank.ui.controller.stub;
 
 import jakarta.annotation.Nullable;
+
+import org.isln.bank.ui.service.AccountService;
+import org.isln.bank.ui.service.CashService;
+import org.isln.bank.ui.service.TransferService;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;

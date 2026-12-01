@@ -4,7 +4,7 @@ import org.springframework.cloud.contract.spec.Contract
 
 [
         Contract.make {
-            description 'Successful pdate balance'
+            description 'Successful update balance'
             name 'balance_account_success'
 
             request {
@@ -14,7 +14,7 @@ import org.springframework.cloud.contract.spec.Contract
                 }
                 url '/accounts/balance'
                 body(
-                        id: 123,
+                        login: "login",
                         delta: 100,
                 )
 //        headers {
@@ -39,7 +39,7 @@ import org.springframework.cloud.contract.spec.Contract
                 }
                 url '/accounts/balance'
                 body(
-                        id: 123,
+                        login: "login",
                         delta: -1000,
                 )
 //        headers {

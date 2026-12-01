@@ -13,7 +13,7 @@ Contract.make {
         }
         url '/'
         body(
-                id: 1,
+                login: "a_nanas",
                 amount: 100,
                 action: 'DEPOSIT'
         )

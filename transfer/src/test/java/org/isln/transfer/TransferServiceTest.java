@@ -1,6 +1,5 @@
 package org.isln.transfer;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import tools.jackson.databind.json.JsonMapper;
@@ -40,7 +39,7 @@ public class TransferServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
-                                        new TransferRequest().from(1L).to(2L).amount(100L)
+                                        new TransferRequest().from("1L").to("2L").amount(100L)
                                 )
                         )
         ).andReturn();
@@ -49,10 +48,10 @@ public class TransferServiceTest {
         List<BalanceUpdateDto> balanceUpdates = requestCaptor.getAllValues();
         assertThat(balanceUpdates).hasSize(2);
         BalanceUpdateDto withdraw = balanceUpdates.getFirst();
-        assertThat(withdraw.getId()).isEqualTo(1L);
+        assertThat(withdraw.getLogin()).isEqualTo("1L");
         assertThat(withdraw.getDelta()).isEqualByComparingTo(-100L);
         BalanceUpdateDto deposit = balanceUpdates.get(1);
-        assertThat(deposit.getId()).isEqualTo(2L);
+        assertThat(deposit.getLogin()).isEqualTo("2L");
         assertThat(deposit.getDelta()).isEqualByComparingTo(100L);
     }
 }

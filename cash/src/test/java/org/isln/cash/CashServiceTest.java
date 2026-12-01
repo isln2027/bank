@@ -38,13 +38,13 @@ public class CashServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
-                                        new CashActionRequest(1L, 100L, CashAction.DEPOSIT))
+                                        new CashActionRequest("login", 100L, CashAction.DEPOSIT))
                         )
         ).andReturn();
 
         Mockito.verify(accountClient, times(1)).updateBalance(requestCaptor.capture());
         BalanceUpdateDto balanceUpdateDto = requestCaptor.getValue();
-        assertThat(balanceUpdateDto.getId()).isEqualTo(1L);
+        assertThat(balanceUpdateDto.getLogin()).isEqualTo("login");
         assertThat(balanceUpdateDto.getDelta()).isEqualByComparingTo(100L);
     }
 
@@ -56,13 +56,13 @@ public class CashServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
-                                        new CashActionRequest(1L, 100L, CashAction.WITHDRAW))
+                                        new CashActionRequest("login", 100L, CashAction.WITHDRAW))
                         )
         ).andReturn();
 
         Mockito.verify(accountClient, times(1)).updateBalance(requestCaptor.capture());
         BalanceUpdateDto balanceUpdateDto = requestCaptor.getValue();
-        assertThat(balanceUpdateDto.getId()).isEqualTo(1L);
+        assertThat(balanceUpdateDto.getLogin()).isEqualTo("login");
         assertThat(balanceUpdateDto.getDelta()).isEqualTo(-100);
     }
 }

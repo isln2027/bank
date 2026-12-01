@@ -45,37 +45,14 @@ paths:
         '404':
           $ref: '#/components/responses/AccountNotFound'
 
-  /accounts/{id}:
-    get:
-      tags:
-        - Accounts
-      operationId: getAccount
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: Идентификатор аккаунта.
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '200' :
-          description: Успешно найден аккаунт по id
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AccountDto'
-        '404':
-          $ref: '#/components/responses/AccountNotFound'
-
-  /accounts/find:
+  /accounts/{login}:
     get:
       tags:
         - Accounts
       operationId: getAccountByLogin
       parameters:
         - name: login
-          in: query
+          in: path
           required: true
           description: Логин аккаунта
           schema:
@@ -155,9 +132,8 @@ components:
       type: object
       description: Данные для обновления аккаунта
       properties:
-        id:
-          type: integer
-          format: int64
+        login:
+          type: string
         firstName:
           type: string
         secondName:
@@ -170,9 +146,8 @@ components:
       type: object
       description: Данные для изменения баланса
       properties:
-        id:
-          type: integer
-          format: int64
+        login:
+          type: string
         delta:
           type: integer
           format: int64

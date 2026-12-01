@@ -29,17 +29,17 @@ public class AccountService {
         return repository.findAll();
     }
 
-    public void updateBalance(Long id, Long delta) {
-        Account account = findById(id);
+    public void updateBalance(String login, Long delta) {
+        Account account = getByLogin(login);
         account.updateBalance(delta);
     }
 
     public Account updateDetails(AccountUpdateDto update) {
-        Long id = update.getId();
-        if (id == null) {
-            throw new IllegalArgumentException("Id must be provided for update operation");
+        String login = update.getLogin();
+        if (login == null) {
+            throw new IllegalArgumentException("Login must be provided for update operation");
         }
-        Account account = findById(id);
+        Account account = getByLogin(login);
         account.setFirstName(update.getFirstName());
         account.setSecondName(update.getSecondName());
         return account;

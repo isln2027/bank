@@ -49,7 +49,7 @@ public class AccountController implements AccountsApi {
 
     @PutMapping("/accounts/balance")
     public ResponseEntity<Void> updateAccountBalance(@RequestBody BalanceUpdateDto balanceUpdate) {
-        accountService.updateBalance(balanceUpdate.getId(), balanceUpdate.getDelta());
+        accountService.updateBalance(balanceUpdate.getLogin(), balanceUpdate.getDelta());
         return ResponseEntity.ok().build();
     }
 

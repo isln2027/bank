@@ -14,8 +14,8 @@ import org.springframework.cloud.contract.spec.Contract
                 }
                 url '/'
                 body(
-                        from: 1,
-                        to: 2,
+                        from: "ananas",
+                        to: "abrikos",
                         amount: '100'
                 )
 //        headers {

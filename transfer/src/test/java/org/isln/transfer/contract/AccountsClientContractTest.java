@@ -26,14 +26,14 @@ class AccountsClientContractTest {
     @Test
     void balanceUpdatedSuccessfully() {
         Assertions.assertThatCode(
-                () -> accountsClient.updateBalance(new BalanceUpdateDto().id(123L).delta(100L))
+                () -> accountsClient.updateBalance(new BalanceUpdateDto().login("login").delta(100L))
         ).doesNotThrowAnyException();
     }
 
     @Test
     void balanceUpdateFailed() {
         Assertions.assertThatThrownBy(
-                () -> accountsClient.updateBalance(new BalanceUpdateDto().id(123L).delta(-1000L))
+                () -> accountsClient.updateBalance(new BalanceUpdateDto().login("login").delta(-1000L))
         );
     }
 }

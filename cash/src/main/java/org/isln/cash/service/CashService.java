@@ -24,14 +24,11 @@ public class CashService {
         } else {
             throw new IllegalArgumentException("Unknown action " + actionType);
         }
-        BalanceUpdateDto balanceUpdateDto = new BalanceUpdateDto();
-        balanceUpdateDto.setId(action.id());
-        balanceUpdateDto.setDelta(delta);
-        accountClient.updateBalance(balanceUpdateDto);
+        accountClient.updateBalance(new BalanceUpdateDto().login(action.login()).delta(delta));
     }
 
     private void validate(CashActionRequest request) {
-        if (request.action() == null || request.id() == null || request.amount() == null) {
+        if (request.action() == null || request.login() == null || request.amount() == null) {
             throw new IllegalArgumentException("All arguments are required");
         }
     }

@@ -15,8 +15,8 @@ public class TransferService {
     public void transfer(TransferRequest request) {
         validate(request);
         Long amount = request.getAmount();
-        accountClient.updateBalance(new BalanceUpdateDto().id(request.getFrom()).delta(-amount));
-        accountClient.updateBalance(new BalanceUpdateDto().id(request.getTo()).delta(amount));
+        accountClient.updateBalance(new BalanceUpdateDto().login(request.getFrom()).delta(-amount));
+        accountClient.updateBalance(new BalanceUpdateDto().login(request.getTo()).delta(amount));
     }
 
     private void validate(TransferRequest request) {
