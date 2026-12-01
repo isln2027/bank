@@ -2,13 +2,10 @@ package org.isln.bank.ui.controller.stub;
 
 import jakarta.annotation.Nullable;
 
-import org.isln.bank.ui.service.AccountService;
-import org.isln.bank.ui.service.CashService;
-import org.isln.bank.ui.service.TransferService;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.isln.bank.ui.controller.dto.AccountDto;
+import org.isln.bank.ui.controller.dto.AccountShort;
 import org.isln.bank.ui.controller.dto.CashAction;
 
 import java.time.LocalDate;
@@ -27,15 +24,15 @@ public class AccountStub {
     private LocalDate birthdate = LocalDate.of(2001, 1, 1);
     private int sum = 100;
 
-    private final List<AccountDto> accounts = List.of(
-            new AccountDto("petrov", "Петров Петр"),
-            new AccountDto("sidorov", "Сидоров Сидор")
+    private final List<AccountShort> accounts = List.of(
+            new AccountShort("petrov", "Петров Петр"),
+            new AccountShort("sidorov", "Сидоров Сидор")
     );
 
     public String getByLogin(String login) {
         return accounts.stream()
                 .filter(account -> account.login().equals(login))
-                .map(AccountDto::name)
+                .map(AccountShort::name)
                 .findFirst()
                 .get();
     }

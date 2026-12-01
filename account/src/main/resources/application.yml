@@ -1,24 +1,23 @@
 server:
   port: 8180
-
 spring:
   application:
     name: account
   config:
-    import: 'optional:consul:'
-  datasource:
-    url: jdbc:postgresql://localhost:5432/bank
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-        default_schema: account
-      jakarta:
-        persistence:
-          create-database-schemas: true
+    import: optional:consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+  cloud:
+    consul:
+      config:
+        enabled: true
+        defaultContext: application
+        format: YAML
+
+logging:
+  level:
+    root: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

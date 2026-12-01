@@ -44,14 +44,6 @@ public abstract class BaseAccountsContractTest {
                         .setSecondName("Абрикосов")
                         .setBalance(10000L)
         );
-        when(accountService.findById(123L)).thenReturn(
-                new Account()
-                        .setId(123L)
-                        .setLogin("a_nanas")
-                        .setFirstName("Ананасий")
-                        .setSecondName("Абрикосов")
-                        .setBalance(10000L)
-        );
         when(accountService.findAll()).thenReturn(
                 List.of(
                         new Account()

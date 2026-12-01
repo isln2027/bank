@@ -1,11 +1,9 @@
 package org.isln.bank.ui.exception;
 
 public class AccountNotFoundException extends RuntimeException {
-    public AccountNotFoundException(Long id) {
-        super("Account with id <%s> not found".formatted(id));
+    public AccountNotFoundException(String login)  {
+        super("Account with id <%s> not found".formatted(login));
     }
 
-    public AccountNotFoundException(String message) {
-        super(message);
-    }
+    
 }

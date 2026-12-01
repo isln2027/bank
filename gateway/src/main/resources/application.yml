@@ -1,11 +1,10 @@
 server:
   port: 8081
-
 spring:
   application:
     name: gateway
   config:
-    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+    import: optional:consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
   cloud:
     consul:
       config:
@@ -19,21 +18,21 @@ spring:
             - id: account-service
               uri: lb://account
               predicates:
-                - Path=/accounts/**
+                - Path=/account/**
               filters:
-                - StripPrefix=1
+                - RewritePath=/account/?(?<segment>.*), /$\{segment}
             - id: cash-service
               uri: lb://cash
               predicates:
                 - Path=/cash/**
               filters:
-                - StripPrefix=1
+                - RewritePath=/cash/?(?<segment>.*), /$\{segment}
             - id: transfer-service
               uri: lb://transfer
               predicates:
                 - Path=/transfer/**
               filters:
-                - StripPrefix=1
+                - RewritePath=/transfer/?(?<segment>.*), /$\{segment}
 
 management:
   endpoints:

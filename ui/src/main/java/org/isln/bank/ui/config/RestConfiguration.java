@@ -39,7 +39,8 @@ public class RestConfiguration {
 
     @Bean
     public TransferApi transferApi() {
-        return new TransferApi(new org.isln.transfer.ApiClient(
+        return new TransferApi(
+                new org.isln.transfer.ApiClient(
                 RestClient.builder()
                         .baseUrl(gatewayPath + "/transfer")
                         .defaultStatusHandler(HttpStatusCode::is4xxClientError, accountCodeHandler())

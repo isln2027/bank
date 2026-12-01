@@ -21,10 +21,6 @@ public class AccountService {
         return repository.findByLogin(login).orElseGet(() -> repository.save(new Account().setLogin(login)));
     }
 
-    public Account findById(Long id) {
-        return repository.findById(id).orElseThrow(() -> new AccountNotFoundException(id));
-    }
-
     public List<Account> findAll() {
         return repository.findAll();
     }
@@ -39,9 +35,10 @@ public class AccountService {
         if (login == null) {
             throw new IllegalArgumentException("Login must be provided for update operation");
         }
-        Account account = getByLogin(login);
+        Account account = repository.findByLogin(login).orElseThrow(() -> new AccountNotFoundException(login));
         account.setFirstName(update.getFirstName());
         account.setSecondName(update.getSecondName());
+        repository.save(account);
         return account;
     }
 }
