@@ -8,6 +8,6 @@ spring:
 
 gateway:
   api:
-    path: http://localhost:8081
+    path: http://gateway
 
 

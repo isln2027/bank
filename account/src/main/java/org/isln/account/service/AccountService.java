@@ -10,6 +10,7 @@ import org.isln.account.model.Account;
 import org.isln.account.model.AccountUpdateDto;
 import org.isln.account.repository.AccountRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Service
@@ -25,11 +26,13 @@ public class AccountService {
         return repository.findAll();
     }
 
+    @Transactional
     public void updateBalance(String login, Long delta) {
         Account account = getByLogin(login);
         account.updateBalance(delta);
     }
 
+    @Transactional
     public Account updateDetails(AccountUpdateDto update) {
         String login = update.getLogin();
         if (login == null) {
@@ -38,7 +41,7 @@ public class AccountService {
         Account account = repository.findByLogin(login).orElseThrow(() -> new AccountNotFoundException(login));
         account.setFirstName(update.getFirstName());
         account.setSecondName(update.getSecondName());
-        repository.save(account);
+        account.setBirthdate(update.getBirthdate());
         return account;
     }
 }

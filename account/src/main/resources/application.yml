@@ -11,6 +11,22 @@ spring:
         enabled: true
         defaultContext: application
         format: YAML
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: account
+      jakarta:
+        persistence:
+          create-database-schemas: true
 
 logging:
   level:
