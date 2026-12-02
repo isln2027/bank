@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.security.oauth2.client.web.client.OAuth2ClientHttpRequestInterceptor;
 import org.springframework.web.client.RestClient;
 
 @Configuration
@@ -29,9 +30,14 @@ public class RestConfiguration {
     @Scope("prototype")
     @Primary
     @Profile("prod")
-    public RestClient.Builder loadBalancedRestClientBuilder() {
+    public RestClient.Builder loadBalancedRestClientBuilder(OAuth2ClientHttpRequestInterceptor oauth2interceptor) {
         System.out.println(gatewayPath);
-        return RestClient.builder();
+        return RestClient.builder()
+                .requestInterceptor(oauth2interceptor)
+                .requestInterceptor((request, body, execution) -> {
+                    System.out.println(request.getHeaders().getFirst("Authorization"));
+                    return execution.execute(request, body);
+                });
     }
 
     @Bean
