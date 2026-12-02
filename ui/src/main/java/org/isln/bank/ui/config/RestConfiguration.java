@@ -32,12 +32,7 @@ public class RestConfiguration {
     @Profile("prod")
     public RestClient.Builder loadBalancedRestClientBuilder(OAuth2ClientHttpRequestInterceptor oauth2interceptor) {
         System.out.println(gatewayPath);
-        return RestClient.builder()
-                .requestInterceptor(oauth2interceptor)
-                .requestInterceptor((request, body, execution) -> {
-                    System.out.println(request.getHeaders().getFirst("Authorization"));
-                    return execution.execute(request, body);
-                });
+        return RestClient.builder().requestInterceptor(oauth2interceptor);
     }
 
     @Bean
