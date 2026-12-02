@@ -12,6 +12,7 @@ import org.isln.bank.ui.controller.dto.AccountShort;
 import org.isln.bank.ui.controller.dto.CashAction;
 import org.isln.bank.ui.service.BankFacade;
 import org.isln.bank.ui.service.DataConverter;
+import org.isln.bank.ui.service.user.UserDataService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,15 +24,26 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class MainController {
     private final BankFacade bankFacade;
     private final DataConverter dataConverter;
+    private final UserDataService userDataService;
 
     @GetMapping
-    public String index() {
+    public String index(Model model) {
+        if (userDataService.getCurrentUser() == null) {
+            fillModel(model, null, null, null, null);
+            return "main";
+        }
         return "redirect:/account";
     }
 
     @GetMapping("/account")
     public String getAccount(Model model) {
-        AccountDto account = bankFacade.getCurrentUser();
+        String login = userDataService.getCurrentUser();
+        if (login == null) {
+            fillModel(model, null, null, null, null);
+            return "main";
+        }
+
+        AccountDto account = bankFacade.getByLogin(login);
         List<PublicAccountDto> accounts = bankFacade.findAll();
         fillModel(
                 model,
@@ -83,6 +95,7 @@ public class MainController {
             @Nullable List<String> errors,
             @Nullable String info
     ) {
+        model.addAttribute("login", userDataService.getCurrentUser());
         if (account != null) {
             model.addAttribute("name", account.getFirstName());
             model.addAttribute("birthdate", dataConverter.format(account.getBirthdate()));

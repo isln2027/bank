@@ -16,10 +16,17 @@
     <div class="container p-2">
         <div class="row p-2">
             <div class="col">
-                <div class="hstack gap-3">
+                <div class="hstack gap-3 justify-content-between">
                     <h2>
                         <span class="badge text-bg-info text-white">Банк</span>
                     </h2>
+                    <div class="hstack gap-2">
+                        <span class="text-muted" th:if="${login != null}" th:text="${login}"></span>
+                        <form th:if="${login != null}" th:action="@{/logout}" method="post">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Logout</button>
+                        </form>
+                        <a th:if="${login == null}" th:href="@{/oauth2/authorization/keycloak}" class="btn btn-primary btn-sm">Login</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -30,7 +37,7 @@
                         Обо мне
                     </div>
                     <div class="card-body gap-3">
-                        <form method="post" action="/account">
+                        <form method="post" th:action="@{/account}">
                             <div class="form-group">
                                 <h6>
                                     <label for="name">Фамилия Имя</label>
@@ -64,7 +71,7 @@
                         Операции с наличными
                     </div>
                     <div class="card-body gap-3">
-                        <form method="post" action="/cash">
+                        <form method="post" th:action="@{/cash}">
                             <div class="form-group">
                                 <h6>
                                     <label for="cash_value">Сумма, руб.</label>
@@ -87,7 +94,7 @@
                         Переводы
                     </div>
                     <div class="card-body gap-3">
-                        <form method="post" action="/transfer">
+                        <form method="post" th:action="@{/transfer}">
                             <div class="form-group">
                                 <h6>
                                     <label for="to_account">Кому</label>
