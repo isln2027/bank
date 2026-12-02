@@ -8,14 +8,17 @@ import org.isln.cash.client.CashApi;
 import org.isln.transfer.client.TransferApi;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.client.RestClient;
 
 @Configuration
+@RefreshScope
 public class RestConfiguration {
     @Value("${gateway.api.path}")
     private String gatewayPath;
@@ -23,7 +26,9 @@ public class RestConfiguration {
     @Bean
     @LoadBalanced
     @Scope("prototype")
+    @Primary
     public RestClient.Builder loadBalancedRestClientBuilder() {
+        System.out.println(gatewayPath);
         return RestClient.builder();
     }
 

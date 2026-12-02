@@ -1,9 +1,29 @@
+server:
+  port: 8080
 spring:
+  application:
+    name: ui
   config:
     import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
   cloud:
     consul:
       config:
+        data-key: data
         enabled: true
         defaultContext: application
         format: YAML
+
+#logging:
+#  level:
+#    root: DEBUG
+
+logging:
+  level:
+    org.springframework.cloud.consul: DEBUG
+    org.springframework.cloud.consul.config: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

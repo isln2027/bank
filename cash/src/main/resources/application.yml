@@ -1,10 +1,5 @@
 server:
   port: 8182
-account:
-  api:
-    path: http://localhost:8180
 spring:
   application:
     name: cash
-  config:
-    import: "optional:consul:"

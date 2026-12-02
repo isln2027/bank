@@ -7,6 +7,7 @@ import jakarta.annotation.Nullable;
 import lombok.RequiredArgsConstructor;
 
 import org.isln.account.model.AccountDto;
+import org.isln.account.model.PublicAccountDto;
 import org.isln.bank.ui.controller.dto.AccountShort;
 import org.isln.bank.ui.controller.dto.CashAction;
 import org.isln.bank.ui.service.BankFacade;
@@ -31,7 +32,14 @@ public class MainController {
     @GetMapping("/account")
     public String getAccount(Model model) {
         AccountDto account = bankFacade.getCurrentUser();
-        fillModel(model, account);
+        List<PublicAccountDto> accounts = bankFacade.findAll();
+        fillModel(
+                model,
+                account,
+                accounts.stream().map(a -> new AccountShort(a.getLogin(), a.getFirstName())).toList(),
+                null,
+                null
+        );
         return "main";
     }
 

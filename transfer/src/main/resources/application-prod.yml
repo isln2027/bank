@@ -8,6 +8,22 @@ spring:
   cloud:
     consul:
       config:
+        data-key: data
         enabled: true
         defaultContext: application
         format: YAML
+
+#logging:
+#  level:
+#    root: DEBUG
+
+logging:
+  level:
+    org.springframework.cloud.consul: DEBUG
+    org.springframework.cloud.consul.config: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

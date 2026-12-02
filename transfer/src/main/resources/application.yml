@@ -1,10 +1,32 @@
 server:
   port: 8181
-account:
-  api:
-    path: http://localhost:8180
 spring:
   application:
     name: transfer
   config:
-    import: "optional:consul:"
+    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+  cloud:
+    consul:
+      config:
+        data-key: data
+        enabled: true
+        defaultContext: application
+        format: YAML
+
+account:
+  api:
+    path: abs
+#logging:
+#  level:
+#    root: DEBUG
+
+logging:
+  level:
+    org.springframework.cloud.consul: DEBUG
+    org.springframework.cloud.consul.config: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
