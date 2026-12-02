@@ -1,8 +1,8 @@
 package org.isln.cash.contract;
 
-import feign.FeignException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
+import org.isln.cash.exception.InsufficientFundsException;
 import org.isln.cash.service.CashService;
 import org.isln.cash.controller.CashAction;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,7 +28,7 @@ public abstract class BaseCashContractTest {
     void setup() {
         RestAssuredMockMvc.mockMvc(mockMvc);
 
-        Mockito.doThrow(FeignException.UnprocessableEntity.class)
+        Mockito.doThrow(InsufficientFundsException.class)
                 .when(cashService)
                 .perform(
                         Mockito.argThat(

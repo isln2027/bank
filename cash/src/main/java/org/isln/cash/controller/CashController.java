@@ -1,8 +1,9 @@
 package org.isln.cash.controller;
 
-import feign.FeignException;
 import lombok.RequiredArgsConstructor;
 
+import org.isln.cash.exception.AccountNotFoundException;
+import org.isln.cash.exception.InsufficientFundsException;
 import org.isln.cash.service.CashService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -19,13 +20,13 @@ public class CashController {
         cashService.perform(action);
     }
 
-    @ExceptionHandler(FeignException.NotFound.class)
-    public ResponseEntity<Void> handle(FeignException.NotFound notFound) {
+    @ExceptionHandler(AccountNotFoundException.class)
+    public ResponseEntity<Void> handle(AccountNotFoundException notFound) {
         return ResponseEntity.notFound().build();
     }
 
-    @ExceptionHandler(FeignException.UnprocessableEntity.class)
-    public ResponseEntity<Void> handle(FeignException.UnprocessableEntity notFound) {
+    @ExceptionHandler(InsufficientFundsException.class)
+    public ResponseEntity<Void> handle(InsufficientFundsException notFound) {
         return ResponseEntity.unprocessableContent().build();
     }
 }
