@@ -16,6 +16,20 @@ spring:
         enabled: true
         defaultContext: application
         format: YAML
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: bank-ui
+            client-secret: Fpqc5csmFrlHFgWm2NEv95VHm94qO7GP
+            authorization-grant-type: authorization_code
+            scope: openid, profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            provider: keycloak
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8880/realms/bank
 
 logging:
   level:
