@@ -3,14 +3,14 @@ server:
 spring:
   application:
     name: gateway
-  config:
-    import: optional:consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
   cloud:
     consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
       config:
-        enabled: true
-        defaultContext: application
-        format: YAML
+        enabled: false
     gateway:
       server:
         webflux:

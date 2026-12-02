@@ -3,14 +3,14 @@ server:
 spring:
   application:
     name: account
-  config:
-    import: optional:consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
   cloud:
     consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
       config:
-        enabled: true
-        defaultContext: application
-        format: YAML
+        enabled: false
   datasource:
     url: jdbc:postgresql://localhost:5432/bank
     username: postgres
@@ -27,6 +27,10 @@ spring:
       jakarta:
         persistence:
           create-database-schemas: true
+
+notification:
+  api:
+    path: http://localhost:8183
 
 logging:
   level:

@@ -3,5 +3,11 @@ server:
 spring:
   application:
     name: notification
-  config:
-    import: "optional:consul:"
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false

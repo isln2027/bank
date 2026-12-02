@@ -7,6 +7,10 @@ spring:
     import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
   cloud:
     consul:
+      enabled: true
+      discovery:
+        enabled: true
+        register: true
       config:
         data-key: data
         enabled: true

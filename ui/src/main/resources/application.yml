@@ -3,11 +3,15 @@ server:
 spring:
   application:
     name: ui
-  config:
-    import: 'optional:consul:'
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
 
 gateway:
   api:
-    path: gateway
-
-
+    path: http://localhost:8081

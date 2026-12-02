@@ -3,12 +3,18 @@ server:
 spring:
   application:
     name: transfer
-  config:
-    import: 'optional:consul:'
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
 
 account:
   api:
-    path: localhost
+    path: http://localhost:8180
 #logging:
 #  level:
 #    root: DEBUG
