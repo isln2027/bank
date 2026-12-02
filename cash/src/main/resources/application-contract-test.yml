@@ -9,3 +9,13 @@ logging:
 spring:
   config:
     import: "optional:consul:"
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
+    discovery:
+      enabled: false

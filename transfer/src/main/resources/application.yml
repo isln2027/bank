@@ -4,18 +4,11 @@ spring:
   application:
     name: transfer
   config:
-    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
-  cloud:
-    consul:
-      config:
-        data-key: data
-        enabled: true
-        defaultContext: application
-        format: YAML
+    import: 'optional:consul:'
 
 account:
   api:
-    path: abs
+    path: localhost
 #logging:
 #  level:
 #    root: DEBUG

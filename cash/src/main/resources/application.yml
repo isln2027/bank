@@ -3,3 +3,9 @@ server:
 spring:
   application:
     name: cash
+  config:
+    import: 'optional:consul:'
+
+account:
+  api:
+    path: http://localhost:8085

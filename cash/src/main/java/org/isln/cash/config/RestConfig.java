@@ -9,6 +9,7 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.Scope;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -24,6 +25,7 @@ public class RestConfig {
     @LoadBalanced
     @Scope("prototype")
     @Primary
+    @Profile("prod")
     public RestClient.Builder loadBalancedRestClientBuilder() {
         System.out.println(accountApiBasePath);
         return RestClient.builder();

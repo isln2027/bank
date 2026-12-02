@@ -33,7 +33,7 @@ public class AccountTest {
 
     @Test
     public void accountCreatedIfNotExistsTest() throws Exception {
-        mockMvc.perform(get("/accounts/find").queryParam("login", "my_login").contentType(MediaType.APPLICATION_JSON))
+        mockMvc.perform(get("/accounts/my_login").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.login").value("my_login"))
@@ -43,18 +43,10 @@ public class AccountTest {
 
     @Test
     public void accountNotCreatedIfExistsTest() throws Exception {
-        mockMvc.perform(
-                        get("/accounts/find")
-                                .queryParam("login", "my_login")
-                                .contentType(MediaType.APPLICATION_JSON)
-                )
+        mockMvc.perform(get("/accounts/my_login").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
-        mockMvc.perform(
-                        get("/accounts/find")
-                                .queryParam("login", "my_login")
-                                .contentType(MediaType.APPLICATION_JSON)
-                )
+        mockMvc.perform(get("/accounts/my_login").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.login").value("my_login"));
         mockMvc.perform(get("/accounts").contentType(MediaType.APPLICATION_JSON))

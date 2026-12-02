@@ -1,9 +1,22 @@
+spring:
+  config:
+    import: "optional:consul:"
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
+    discovery:
+      enabled: false
+
 logging:
   level:
     org.springframework.cloud.contract: DEBUG
     com.github.tomakehurst.wiremock: DEBUG
     org.apache.http.wire: DEBUG
-
 
 account:
   api:

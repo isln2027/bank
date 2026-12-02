@@ -3,11 +3,11 @@ server:
 spring:
   application:
     name: ui
-#  config:
-#    import: 'consul:localhost:8500'
+  config:
+    import: 'optional:consul:'
 
 gateway:
   api:
-    path: abs
+    path: gateway
 
 
