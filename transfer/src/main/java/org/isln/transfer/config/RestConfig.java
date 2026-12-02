@@ -1,6 +1,7 @@
 package org.isln.transfer.config;
 
 import org.isln.account.client.AccountsApi;
+import org.isln.notification.client.NotificationApi;
 import org.isln.transfer.exception.AccountNotFoundException;
 import org.isln.transfer.exception.InsufficientFundsException;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,6 +21,8 @@ import org.springframework.web.client.RestClient;
 public class RestConfig {
     @Value("${account.api.path}")
     private String accountApiBasePath;
+    @Value("${notification.api.path}")
+    private String notificationApiPath;
 
     @Bean
     @LoadBalanced
@@ -27,7 +30,6 @@ public class RestConfig {
     @Profile("prod")
     @Primary
     public RestClient.Builder loadBalancedRestClientBuilder() {
-        System.out.println(accountApiBasePath);
         return RestClient.builder();
     }
 
@@ -37,6 +39,14 @@ public class RestConfig {
                 builder.baseUrl(accountApiBasePath)
                         .defaultStatusHandler(HttpStatusCode::is4xxClientError, accountCodeHandler())
                         .build())
+        );
+    }
+
+    @Bean
+    public NotificationApi notificationApi(RestClient.Builder builder) {
+        System.out.println(notificationApiPath);
+        return new NotificationApi(
+                new org.isln.notification.ApiClient(builder.baseUrl(notificationApiPath).build())
         );
     }
 

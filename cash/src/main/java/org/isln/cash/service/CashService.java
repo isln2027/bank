@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CashService {
     private final AccountClient accountClient;
+    private final  NotificationService notificationService;
 
     public void perform(CashActionRequest action) {
         validate(action);
@@ -25,6 +26,7 @@ public class CashService {
             throw new IllegalArgumentException("Unknown action " + actionType);
         }
         accountClient.updateBalance(new BalanceUpdateDto().login(action.login()).delta(delta));
+        notificationService.sendCashActionNotification(action.login(), actionType, action.amount());
     }
 
     private void validate(CashActionRequest request) {

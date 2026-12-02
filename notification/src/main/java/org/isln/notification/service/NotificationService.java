@@ -22,6 +22,6 @@ public class NotificationService {
     }
 
     private static BankNotification getNotification(BankEvent event) {
-        return new BankNotification(event.getRecipient(), event.getEventType(), event.getMessage(), Instant.now().toEpochMilli());
+        return new BankNotification(event.getRecipient(), event.getMessage(), Instant.now().toEpochMilli());
     }
 }

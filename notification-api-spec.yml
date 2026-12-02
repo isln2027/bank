@@ -27,8 +27,6 @@ components:
       properties:
         recipient:
           type: String
-        eventType:
-          type: String
         message:
           type: String
       required:

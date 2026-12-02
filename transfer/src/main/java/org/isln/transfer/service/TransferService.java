@@ -1,9 +1,12 @@
 package org.isln.transfer.service;
 
+import java.io.NotSerializableException;
+
 import lombok.RequiredArgsConstructor;
 
 import org.isln.account.model.BalanceUpdateDto;
 import org.isln.transfer.client.AccountClient;
+import org.isln.transfer.client.NotificationClient;
 import org.isln.transfer.model.TransferRequest;
 import org.springframework.stereotype.Service;
 
@@ -11,12 +14,15 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class TransferService {
     private final AccountClient accountClient;
-
+    private final NotificationClient notificationClient;
     public void transfer(TransferRequest request) {
         validate(request);
         Long amount = request.getAmount();
-        accountClient.updateBalance(new BalanceUpdateDto().login(request.getFrom()).delta(-amount));
-        accountClient.updateBalance(new BalanceUpdateDto().login(request.getTo()).delta(amount));
+        String from = request.getFrom();
+        String to = request.getTo();
+        accountClient.updateBalance(new BalanceUpdateDto().login(from).delta(-amount));
+        accountClient.updateBalance(new BalanceUpdateDto().login(to).delta(amount));
+        notificationClient.sendTransferNotification(from, to, amount);
     }
 
     private void validate(TransferRequest request) {

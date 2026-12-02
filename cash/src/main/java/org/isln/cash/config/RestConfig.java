@@ -3,6 +3,7 @@ package org.isln.cash.config;
 import org.isln.account.client.AccountsApi;
 import org.isln.cash.exception.AccountNotFoundException;
 import org.isln.cash.exception.InsufficientFundsException;
+import org.isln.notification.client.NotificationApi;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -20,6 +21,8 @@ import org.springframework.web.client.RestClient;
 public class RestConfig {
     @Value("${account.api.path}")
     private String accountApiBasePath;
+    @Value("${notification.api.path}")
+    private String notificationApiBasePath;
 
     @Bean
     @LoadBalanced
@@ -27,7 +30,6 @@ public class RestConfig {
     @Primary
     @Profile("prod")
     public RestClient.Builder loadBalancedRestClientBuilder() {
-        System.out.println(accountApiBasePath);
         return RestClient.builder();
     }
 
@@ -39,6 +41,14 @@ public class RestConfig {
                         .build())
         );
     }
+
+    @Bean
+    public NotificationApi notificationApi(RestClient.Builder builder) {
+        return new NotificationApi(
+                new org.isln.notification.ApiClient(builder.baseUrl(notificationApiBasePath).build())
+        );
+    }
+
 
     private static RestClient.ResponseSpec.ErrorHandler accountCodeHandler() {
         return (request, response) -> {

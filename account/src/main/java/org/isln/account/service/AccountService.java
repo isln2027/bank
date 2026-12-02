@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AccountService {
     private final AccountRepository repository;
+    private final NotificationService notificationService;
 
     public Account getByLogin(String login) {
         return repository.findByLogin(login).orElseGet(() -> repository.save(new Account().setLogin(login)));
@@ -42,6 +43,7 @@ public class AccountService {
         account.setFirstName(update.getFirstName());
         account.setSecondName(update.getSecondName());
         account.setBirthdate(update.getBirthdate());
+        notificationService.notifyDetailsChanged(update);
         return account;
     }
 }
