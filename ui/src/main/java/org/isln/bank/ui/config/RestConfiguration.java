@@ -31,7 +31,6 @@ public class RestConfiguration {
     @Primary
     @Profile("prod")
     public RestClient.Builder loadBalancedRestClientBuilder(OAuth2ClientHttpRequestInterceptor oauth2interceptor) {
-        System.out.println(gatewayPath);
         return RestClient.builder().requestInterceptor(oauth2interceptor);
     }
 
