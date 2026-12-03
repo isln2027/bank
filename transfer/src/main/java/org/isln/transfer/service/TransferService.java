@@ -8,6 +8,7 @@ import org.isln.account.model.BalanceUpdateDto;
 import org.isln.transfer.client.AccountClient;
 import org.isln.transfer.client.NotificationClient;
 import org.isln.transfer.model.TransferRequest;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,6 +16,8 @@ import org.springframework.stereotype.Service;
 public class TransferService {
     private final AccountClient accountClient;
     private final NotificationClient notificationClient;
+
+    @PreAuthorize("hasRole('USER') and #request.from == authentication.name")
     public void transfer(TransferRequest request) {
         validate(request);
         Long amount = request.getAmount();

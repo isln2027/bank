@@ -6,6 +6,7 @@ import org.isln.account.model.BalanceUpdateDto;
 import org.isln.cash.client.AccountClient;
 import org.isln.cash.controller.CashAction;
 import org.isln.cash.controller.CashActionRequest;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,6 +15,7 @@ public class CashService {
     private final AccountClient accountClient;
     private final  NotificationService notificationService;
 
+    @PreAuthorize("hasRole('USER') and #action.login == authentication.name")
     public void perform(CashActionRequest action) {
         validate(action);
         Long delta;

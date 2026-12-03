@@ -8,10 +8,10 @@ spring:
           issuer-uri: http://localhost:8880/realms/bank
       client:
         registration:
-          transfer-service:
+          notification-client:
             provider: keycloak
-            client-id: bank-accounts
-            client-secret: 3s3AtgWzwUhOL2kyDplZyX8fIzdBYYbn
+            client-id: bank-notification
+            client-secret: xQifE2Iu2IE0iNM4N8VA0HUC5JftMriL
             authorization-grant-type: client_credentials
         provider:
           keycloak:

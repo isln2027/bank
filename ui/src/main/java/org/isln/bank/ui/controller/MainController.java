@@ -37,55 +37,35 @@ public class MainController {
 
     @GetMapping("/account")
     public String getAccount(Model model) {
-        String login = userDataService.getCurrentUser();
-        if (login == null) {
-            fillModel(model, null, null, null, null);
-            return "main";
-        }
-
-        AccountDto account = bankFacade.getByLogin(login);
-        List<PublicAccountDto> accounts = bankFacade.findAll();
-        fillModel(
-                model,
-                account,
-                accounts.stream().map(a -> new AccountShort(a.getLogin(), a.getFirstName())).toList(),
-                null,
-                null
-        );
+        loadData(model);
         return "main";
     }
 
     @PostMapping("/account")
     public String editAccount(
-            Model model,
             @RequestParam("name") String name,
             @RequestParam("birthdate") LocalDate birthdate
     ) {
-        AccountDto account = bankFacade.updateDetails(name, birthdate);
-        fillModel(model, account);
-        return "main";
+        bankFacade.updateDetails(name, birthdate);
+        return "redirect:/account";
     }
 
     @PostMapping("/cash")
     public String editCash(
-            Model model,
             @RequestParam("value") long value,
             @RequestParam("action") CashAction action
     ) {
-        AccountDto account = bankFacade.editCash(value, action);
-        fillModel(model, account);
-        return "main";
+        bankFacade.editCash(value, action);
+        return "redirect:/account";
     }
 
     @PostMapping("/transfer")
     public String transfer(
-            Model model,
             @RequestParam("value") long value,
             @RequestParam("login") String login
     ) {
-        AccountDto account = bankFacade.transfer(value, login);
-        fillModel(model, account);
-        return "main";
+        bankFacade.transfer(value, login);
+        return "redirect:/account";
     }
 
     private void fillModel(
@@ -106,6 +86,24 @@ public class MainController {
         }
         model.addAttribute("errors", errors);
         model.addAttribute("info", info);
+    }
+
+    private void loadData(Model model) {
+        String login = userDataService.getCurrentUser();
+        if (login == null) {
+            fillModel(model, null, null, null, null);
+        } else {
+
+            AccountDto account = bankFacade.getByLogin(login);
+            List<PublicAccountDto> accounts = bankFacade.findAll();
+            fillModel(
+                    model,
+                    account,
+                    accounts.stream().map(a -> new AccountShort(a.getLogin(), a.getFirstName())).toList(),
+                    null,
+                    null
+            );
+        }
     }
 
     private void fillModel(Model model, AccountDto account) {
