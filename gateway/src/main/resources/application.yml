@@ -11,28 +11,31 @@ spring:
         register: false
       config:
         enabled: false
-    gateway:
-      server:
-        webflux:
-          routes:
-            - id: account-service
-              uri: lb://account
-              predicates:
-                - Path=/account/**
-              filters:
-                - RewritePath=/account/?(?<segment>.*), /$\{segment}
-            - id: cash-service
-              uri: lb://cash
-              predicates:
-                - Path=/cash/**
-              filters:
-                - RewritePath=/cash/?(?<segment>.*), /$\{segment}
-            - id: transfer-service
-              uri: lb://transfer
-              predicates:
-                - Path=/transfer/**
-              filters:
-                - RewritePath=/transfer/?(?<segment>.*), /$\{segment}
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#            - id: account-service
+#              uri: lb://account
+#              predicates:
+#                - Path=/account/**
+#              filters:
+#                - RewritePath=/account/?(?<segment>.*), /$\{segment}
+#                - name: JwtTokenRelay
+#            - id: cash-service
+#              uri: lb://cash
+#              predicates:
+#                - Path=/cash/**
+#              filters:
+#                - RewritePath=/cash/?(?<segment>.*), /$\{segment}
+#                - name: JwtTokenRelay
+#            - id: transfer-service
+#              uri: lb://transfer
+#              predicates:
+#                - Path=/transfer/**
+#              filters:
+#                - RewritePath=/transfer/?(?<segment>.*), /$\{segment}
+#                - name: JwtTokenRelay
 
 management:
   endpoints:
