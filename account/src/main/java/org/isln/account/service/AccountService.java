@@ -9,6 +9,7 @@ import org.isln.account.exception.AccountNotFoundException;
 import org.isln.account.model.Account;
 import org.isln.account.model.AccountUpdateDto;
 import org.isln.account.repository.AccountRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,21 +20,25 @@ public class AccountService {
     private final AccountRepository repository;
     private final NotificationService notificationService;
 
+    @PreAuthorize("hasRole('USER') and #login == authentication.name")
     public Account getByLogin(String login) {
         return repository.findByLogin(login).orElseGet(() -> repository.save(new Account().setLogin(login)));
     }
 
+    @PreAuthorize("hasRole('USER')")
     public List<Account> findAll() {
         return repository.findAll();
     }
 
     @Transactional
+    @PreAuthorize("hasRole('SERVICE')")
     public void updateBalance(String login, Long delta) {
         Account account = getByLogin(login);
         account.updateBalance(delta);
     }
 
     @Transactional
+    @PreAuthorize("hasRole('USER') and #update.login == authentication.name")
     public Account updateDetails(AccountUpdateDto update) {
         String login = update.getLogin();
         if (login == null) {
