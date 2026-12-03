@@ -5,20 +5,28 @@ import java.util.List;
 
 import jakarta.annotation.Nullable;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import org.isln.account.model.AccountDto;
 import org.isln.account.model.PublicAccountDto;
 import org.isln.bank.ui.controller.dto.AccountShort;
 import org.isln.bank.ui.controller.dto.CashAction;
+import org.isln.bank.ui.exception.AccountServiceException;
+import org.isln.bank.ui.exception.CashServiceException;
+import org.isln.bank.ui.exception.InsufficientFundsException;
+import org.isln.bank.ui.exception.TransferServiceException;
 import org.isln.bank.ui.service.BankFacade;
 import org.isln.bank.ui.service.DataConverter;
 import org.isln.bank.ui.service.user.UserDataService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+@Slf4j
 @Controller
 @RequiredArgsConstructor
 public class MainController {
@@ -106,7 +114,34 @@ public class MainController {
         }
     }
 
-    private void fillModel(Model model, AccountDto account) {
-        fillModel(model, account, null, null, null);
+    @ExceptionHandler(InsufficientFundsException.class)
+    public String handle(InsufficientFundsException error, Model model) {
+        log.warn("Service error", error);
+        loadData(model);
+        model.addAttribute("errors", "Недостаточно средств для совершения операции");
+        return "main";
+    }
+
+    @ExceptionHandler(CashServiceException.class)
+    public String handle(CashServiceException error, Model model) {
+        log.warn("Service error", error);
+        loadData(model);
+        model.addAttribute("errors", "Ошибка сервиса обработки наличных");
+        return "main";
+    }
+
+    @ExceptionHandler(TransferServiceException.class)
+    public String handle(TransferServiceException error, Model model) {
+        log.warn("Service error", error);
+        loadData(model);
+        model.addAttribute("errors", "Ошибка сервиса переводов");
+        return "main";
+    }
+
+    @ExceptionHandler(AccountServiceException.class)
+    public String handle(AccountServiceException error, Model model) {
+        log.warn("Service error", error);
+        model.addAttribute("errors", "Аккаунт недоступен");
+        return "main";
     }
 }
