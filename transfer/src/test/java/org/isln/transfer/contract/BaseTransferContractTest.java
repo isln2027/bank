@@ -1,7 +1,5 @@
 package org.isln.transfer.contract;
 
-import java.math.BigDecimal;
-
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 
 import org.isln.transfer.exception.InsufficientFundsException;
@@ -21,7 +19,6 @@ import org.springframework.test.web.servlet.MockMvc;
 public abstract class BaseTransferContractTest {
     @Autowired
     protected MockMvc mockMvc;
-
     @MockitoBean
     protected TransferService cashService;
 

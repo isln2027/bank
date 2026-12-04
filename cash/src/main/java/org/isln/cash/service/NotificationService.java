@@ -27,7 +27,7 @@ public class NotificationService {
             }
             api.notify(new BankEvent().recipient(login).message(message));
         } catch (Exception e) {
-            log.warn("Notification not sent", e);
+//            log.warn("Notification not sent", e);
         }
     }
 }

@@ -9,12 +9,13 @@ Contract.make {
     request {
         method GET()
         url '/accounts/a_nanas'
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
+        headers {
+            contentType(applicationJson())
+            header 'Authorization', value(
+                    consumer(regex('Bearer\\s+.+')),
+                    producer('Bearer test-token')
+            )
+        }
     }
 
     response {

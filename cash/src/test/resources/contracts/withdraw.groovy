@@ -11,6 +11,10 @@ import org.springframework.cloud.contract.spec.Contract
                 method POST()
                 headers {
                     contentType(applicationJson())
+                    header 'Authorization', value(
+                            consumer(regex('Bearer\\s+.+')),
+                            producer('Bearer test-token')
+                    )
                 }
                 url '/'
                 body(
@@ -18,12 +22,6 @@ import org.springframework.cloud.contract.spec.Contract
                         amount: 100,
                         action: 'WITHDRAW'
                 )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
             }
 
             response {
@@ -38,6 +36,10 @@ import org.springframework.cloud.contract.spec.Contract
                 method POST()
                 headers {
                     contentType(applicationJson())
+                    header 'Authorization', value(
+                            consumer(regex('Bearer\\s+.+')),
+                            producer('Bearer test-token')
+                    )
                 }
                 url '/'
                 body(
@@ -45,12 +47,6 @@ import org.springframework.cloud.contract.spec.Contract
                         amount: 1000,
                         action: 'WITHDRAW'
                 )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
             }
 
             response {

@@ -10,6 +10,10 @@ Contract.make {
         method POST()
         headers {
             contentType(applicationJson())
+            header 'Authorization', value(
+                    consumer(regex('Bearer\\s+.+')),
+                    producer('Bearer test-token')
+            )
         }
         url '/notify'
         body(
@@ -17,12 +21,6 @@ Contract.make {
                 eventType: "TRANSFER",
                 message: 'на пиво'
         )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
     }
 
     response {

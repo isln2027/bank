@@ -11,6 +11,10 @@ import org.springframework.cloud.contract.spec.Contract
                 method POST()
                 headers {
                     contentType(applicationJson())
+                    header 'Authorization', value(
+                            consumer(regex('Bearer\\s+.+')),
+                            producer('Bearer test-token')
+                    )
                 }
                 url '/'
                 body(
@@ -18,12 +22,6 @@ import org.springframework.cloud.contract.spec.Contract
                         to: "abrikos",
                         amount: '100'
                 )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
             }
 
             response {

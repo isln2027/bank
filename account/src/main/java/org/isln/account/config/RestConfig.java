@@ -43,6 +43,7 @@ public class RestConfig {
     }
 
     @Bean
+    @Profile("prod")
     public OAuth2AuthorizedClientManager authorizedClientManager(
             ClientRegistrationRepository clientRegistrationRepository,
             OAuth2AuthorizedClientService authorizedClientService

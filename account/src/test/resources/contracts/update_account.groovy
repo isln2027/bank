@@ -8,21 +8,19 @@ Contract.make {
 
     request {
         method PUT()
-        headers {
-            contentType(applicationJson())
-        }
         url '/accounts'
         body(
                 login: "a_nanas",
                 firstName: 'Арбузий',
                 secondName: 'Абрикосович'
         )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
+        headers {
+            contentType(applicationJson())
+            header 'Authorization', value(
+                    consumer(regex('Bearer\\s+.+')),
+                    producer('Bearer test-token')
+            )
+        }
     }
 
     response {

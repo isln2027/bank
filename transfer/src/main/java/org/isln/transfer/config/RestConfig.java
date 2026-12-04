@@ -22,6 +22,7 @@ import org.springframework.security.oauth2.client.registration.ClientRegistratio
 import org.springframework.security.oauth2.client.web.client.OAuth2ClientHttpRequestInterceptor;
 import org.springframework.web.client.RestClient;
 
+@Profile("prod")
 @Configuration
 @RefreshScope
 public class RestConfig {
@@ -33,7 +34,6 @@ public class RestConfig {
     @Bean
     @LoadBalanced
     @Scope("prototype")
-    @Profile("prod")
     @Primary
     public RestClient.Builder loadBalancedRestClientBuilder() {
         return RestClient.builder();
@@ -70,6 +70,7 @@ public class RestConfig {
     }
 
     @Bean
+    @Profile("prod")
     public OAuth2AuthorizedClientManager authorizedClientManager(
             ClientRegistrationRepository clientRegistrationRepository,
             OAuth2AuthorizedClientService authorizedClientService

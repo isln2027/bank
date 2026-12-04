@@ -11,7 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cloud.contract.stubrunner.spring.AutoConfigureStubRunner;
 import org.springframework.cloud.contract.stubrunner.spring.StubRunnerProperties;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("contract-test")
@@ -22,6 +24,8 @@ import org.springframework.test.context.ActiveProfiles;
 class AccountsClientContractTest {
     @Autowired
     private AccountClient accountsClient;
+    @MockitoBean
+    private JwtDecoder jwtDecoder;
 
     @Test
     void balanceUpdatedSuccessfully() {

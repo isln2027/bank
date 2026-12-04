@@ -9,20 +9,18 @@ import org.springframework.cloud.contract.spec.Contract
 
             request {
                 method PUT()
-                headers {
-                    contentType(applicationJson())
-                }
                 url '/accounts/balance'
                 body(
                         login: "login",
                         delta: 100,
                 )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
+                headers {
+                    contentType(applicationJson())
+                    header 'Authorization', value(
+                            consumer(regex('Bearer\\s+.+')),
+                            producer('Bearer test-token')
+                    )
+                }
             }
             response {
                 status OK()
@@ -34,20 +32,18 @@ import org.springframework.cloud.contract.spec.Contract
 
             request {
                 method PUT()
-                headers {
-                    contentType(applicationJson())
-                }
                 url '/accounts/balance'
                 body(
                         login: "login",
                         delta: -1000,
                 )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
+                headers {
+                    contentType(applicationJson())
+                    header 'Authorization', value(
+                            consumer(regex('Bearer\\s+.+')),
+                            producer('Bearer test-token')
+                    )
+                }
             }
 
             response {

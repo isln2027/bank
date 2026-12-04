@@ -10,6 +10,10 @@ Contract.make {
         method POST()
         headers {
             contentType(applicationJson())
+            header 'Authorization', value(
+                    consumer(regex('Bearer\\s+.+')),
+                    producer('Bearer test-token')
+            )
         }
         url '/'
         body(
@@ -17,12 +21,6 @@ Contract.make {
                 amount: 100,
                 action: 'DEPOSIT'
         )
-//        headers {
-//            header 'Authorization', value(
-//                    consumer(regex('Bearer\\s+.+')),
-//                    producer('Bearer test-token')
-//            )
-//        }
     }
 
     response {

@@ -1,5 +1,8 @@
 package org.isln.cash;
 
+import java.util.List;
+import java.util.Map;
+
 import tools.jackson.databind.json.JsonMapper;
 
 import org.isln.account.model.BalanceUpdateDto;
@@ -13,11 +16,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.times;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 @SpringBootTest
@@ -27,6 +34,8 @@ public class CashServiceTest {
     private MockMvc mockMvc;
     @MockitoBean
     private AccountClient accountClient;
+    @MockitoBean
+    private JwtDecoder jwtDecoder;
 
     private final JsonMapper mapper = JsonMapper.builder().build();
 
@@ -35,6 +44,7 @@ public class CashServiceTest {
         ArgumentCaptor<BalanceUpdateDto> requestCaptor = ArgumentCaptor.forClass(BalanceUpdateDto.class);
         mockMvc.perform(
                 post("/")
+                        .with(jwtToken())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
@@ -53,6 +63,7 @@ public class CashServiceTest {
         ArgumentCaptor<BalanceUpdateDto> requestCaptor = ArgumentCaptor.forClass(BalanceUpdateDto.class);
         mockMvc.perform(
                 post("/")
+                        .with(jwtToken())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(
                                 mapper.writeValueAsString(
@@ -64,5 +75,12 @@ public class CashServiceTest {
         BalanceUpdateDto balanceUpdateDto = requestCaptor.getValue();
         assertThat(balanceUpdateDto.getLogin()).isEqualTo("login");
         assertThat(balanceUpdateDto.getDelta()).isEqualTo(-100);
+    }
+
+    private static SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor jwtToken() {
+        return jwt().jwt(jwt -> jwt
+                        .subject("login")
+                        .claim("realm_access", Map.of("roles", List.of("USER"))))
+                .authorities(new SimpleGrantedAuthority("ROLE_USER"));
     }
 }

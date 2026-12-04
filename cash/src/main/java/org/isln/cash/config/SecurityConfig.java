@@ -22,7 +22,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain transferSecurityFilterChain(HttpSecurity http) {
+    public SecurityFilterChain filterChain(HttpSecurity http) {
         http.authorizeHttpRequests(auth -> {
             auth.requestMatchers("/actuator/**").permitAll();
             auth.anyRequest().authenticated();
