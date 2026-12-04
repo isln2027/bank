@@ -1,0 +1,17 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ui
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
+
+gateway:
+  api:
+    path: http://localhost:8081

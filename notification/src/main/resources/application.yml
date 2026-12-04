@@ -1,0 +1,13 @@
+server:
+  port: 8183
+spring:
+  application:
+    name: notification
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false

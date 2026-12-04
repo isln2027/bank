@@ -1,0 +1,38 @@
+openapi: 3.1.0
+info:
+  title: Notification api
+  version: 1.0.0
+paths:
+  /:
+    post:
+      tags:
+        - transfer
+      summary: Совершить перевод
+      operationId: transfer
+      requestBody:
+        description: Сумма к оплате
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferRequest'
+      responses:
+        '200':
+          description: Успешный ответ
+
+components:
+  schemas:
+    TransferRequest:
+      type: object
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        amount:
+          type: integer
+          format: int64
+      required:
+        - from
+        - to
+        - amount
