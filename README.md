@@ -18,4 +18,8 @@ Gateway используется для обращения ui к остальн�
 Приложение собирается и запускется в докер контейнерах командой `docker compose up -d` из корня проекта.
 Consul и keycloak импортируют конфигурации из `./configurations`. 
 В keycloak созданы три пользователя - `green`, `blue` и `red` с паролями `123` для тестирования.
-Логин и пароль в keycloak и consul - `admin` - `admin`. 
+
+## Доступ к админ-панелям
+Логин и пароль в keycloak и consul - `admin` - `admin`.
+- Consul: http://localhost:8500/
+- Keycloak: http://localhost:8880/ 
