@@ -24,18 +24,6 @@ services:
       wait"
     ports:
       - "8500:8500"
-#  gateway:
-#    container_name: gateway
-#    image: gateway
-#    restart: always
-#    build:
-#      dockerfile: gateway/Dockerfile
-#    environment:
-#      SPRING_PROFILES_ACTIVE: prod
-#      CONSUL_HOST: consul
-#      CONSUL_PORT: 8500
-#    ports:
-#      - "8081:8081"
 
   keycloak:
     container_name: keycloak
@@ -49,5 +37,83 @@ services:
       - "8880:8080"
     volumes:
       - ./configuration/kc:/opt/keycloak/data/import
+
+  ui:
+    container_name: ui
+    image: bank-ui
+    restart: always
+    build:
+      dockerfile: ui/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "8080:8080"
+
+  gateway:
+    container_name: gateway
+    image: gateway
+    restart: always
+    build:
+      dockerfile: gateway/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "8081:8081"
+
+  account:
+    container_name: ui
+    image: account
+    restart: always
+    build:
+      dockerfile: account/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "8180:8180"
+
+  transfer:
+    container_name: transfer
+    image: transfer
+    restart: always
+    build:
+      dockerfile: transfer/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "8181:8181"
+
+  cash:
+    container_name: cash
+    image: cash
+    restart: always
+    build:
+      dockerfile: cash/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "8182:8182"
+      -
+  notification:
+    container_name: notification
+    image: notification
+    restart: always
+    build:
+      dockerfile: notification/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+    ports:
+      - "8183:8183"
 volumes:
   db-data:
