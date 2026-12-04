@@ -81,6 +81,9 @@
                             <version>${lombok.version}</version>
                         </path>
                     </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Alombok.config=${project.basedir}/lombok.config</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>

@@ -4,9 +4,11 @@ WORKDIR /app
 
 COPY mvnw .
 COPY pom.xml .
+COPY lombok.config .
 COPY .mvn .mvn
 
 COPY gateway/pom.xml ./gateway/pom.xml
+COPY lombok.config ./gateway/lombok.config
 
 COPY account/pom.xml ./account/pom.xml
 COPY cash/pom.xml ./cash/pom.xml

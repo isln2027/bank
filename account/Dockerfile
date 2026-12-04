@@ -1,0 +1,34 @@
+FROM eclipse-temurin:21-jdk-alpine AS build
+
+WORKDIR /app
+
+COPY mvnw .
+COPY pom.xml .
+COPY lombok.config .
+COPY .mvn .mvn
+
+COPY account/pom.xml ./account/pom.xml
+COPY lombok.config ./account/lombok.config
+
+COPY cash/pom.xml ./cash/pom.xml
+COPY transfer/pom.xml ./transfer/pom.xml
+COPY notification/pom.xml ./notification/pom.xml
+COPY ui/pom.xml ./ui/pom.xml
+COPY gateway/pom.xml ./gateway/pom.xml
+
+COPY account-api-spec.yml ./account-api-spec.yml
+COPY cash-api-spec.yml ./cash-api-spec.yml
+COPY transfer-api-spec.yml ./transfer-api-spec.yml
+COPY notification-api-spec.yml ./notification-api-spec.yml
+
+RUN chmod +x mvnw
+RUN ./mvnw dependency:go-offline -B -pl account -am
+
+COPY account/src ./account/src
+RUN ./mvnw -B clean package -DskipTests -pl account -am
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/account/target/*.jar app.jar
+EXPOSE 8180
+ENTRYPOINT ["java", "-jar", "app.jar"]

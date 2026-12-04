@@ -115,6 +115,9 @@
                             <version>1.6.3</version>
                         </path>
                     </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Alombok.config=${project.basedir}/lombok.config</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>
