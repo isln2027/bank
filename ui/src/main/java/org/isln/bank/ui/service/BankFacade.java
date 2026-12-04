@@ -8,8 +8,10 @@ import lombok.RequiredArgsConstructor;
 import org.isln.account.model.AccountDto;
 import org.isln.account.model.PublicAccountDto;
 import org.isln.bank.ui.controller.dto.CashAction;
+import org.isln.bank.ui.exception.AccountNotFoundException;
 import org.isln.bank.ui.exception.AccountServiceException;
 import org.isln.bank.ui.exception.CashServiceException;
+import org.isln.bank.ui.exception.InsufficientFundsException;
 import org.isln.bank.ui.exception.TransferServiceException;
 import org.isln.bank.ui.service.user.UserDataService;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,8 @@ public class BankFacade {
     public AccountDto getByLogin(String login) {
         try {
             return accountService.getByLogin(login);
+        } catch (AccountNotFoundException e) {
+            throw e;
         } catch (Exception e) {
             throw new AccountServiceException(e);
         }
@@ -33,6 +37,8 @@ public class BankFacade {
     public AccountDto getCurrentUser() {
         try {
             return accountService.getByLogin(userDataService.getCurrentUser());
+        } catch (AccountNotFoundException e) {
+            throw e;
         } catch (Exception e) {
             throw new AccountServiceException(e);
         }
@@ -50,6 +56,8 @@ public class BankFacade {
         try {
             String login = userDataService.getCurrentUser();
             accountService.update(login, name, birthdate);
+        } catch (AccountNotFoundException e) {
+            throw e;
         } catch (Exception e) {
             throw new AccountServiceException(e);
         }
@@ -59,6 +67,8 @@ public class BankFacade {
         try {
             String from = userDataService.getCurrentUser();
             transferService.transfer(value, from, to);
+        } catch (InsufficientFundsException e) {
+            throw e;
         } catch (Exception e) {
             throw new TransferServiceException(e);
         }
@@ -68,6 +78,8 @@ public class BankFacade {
         try {
             String login = userDataService.getCurrentUser();
             cashService.editCash(login, value, action);
+        } catch (InsufficientFundsException e) {
+            throw e;
         } catch (Exception e) {
             throw new CashServiceException(e);
         }
