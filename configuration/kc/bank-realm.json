@@ -419,6 +419,8 @@
   "users" : [ {
     "id" : "1dbc1734-c4d8-4fbc-833c-455802d5bf21",
     "username" : "blue",
+    "firstName" : "a",
+    "lastName" : "b",
     "email" : "blue@mail.com",
     "emailVerified" : true,
     "createdTimestamp" : 1796224056565,
@@ -463,6 +465,8 @@
   }, {
     "id" : "9563112a-2afb-4863-8f69-1a3c50b10114",
     "username" : "red",
+    "firstName" : "a",
+    "lastName" : "b",
     "email" : "red@mail.com",
     "emailVerified" : true,
     "createdTimestamp" : 1796224043729,
@@ -730,28 +734,6 @@
         "_id" : "db5a974d-337b-4af6-8eb0-7212fdcd802d",
         "uris" : [ "/*" ]
       } ],
-      "policies" : [ {
-        "id" : "44185230-0bb0-4a19-969f-08b893038f3f",
-        "name" : "Default Policy",
-        "description" : "A policy that grants access only for users within this realm",
-        "type" : "js",
-        "logic" : "POSITIVE",
-        "decisionStrategy" : "AFFIRMATIVE",
-        "config" : {
-          "code" : "// by default, grants any permission associated with this policy\n$evaluation.grant();\n"
-        }
-      }, {
-        "id" : "708c20de-504b-4768-9485-5a93de970170",
-        "name" : "Default Permission",
-        "description" : "A permission that applies to the default resource type",
-        "type" : "resource",
-        "logic" : "POSITIVE",
-        "decisionStrategy" : "UNANIMOUS",
-        "config" : {
-          "defaultResourceType" : "urn:bank-accounts:resources:default",
-          "applyPolicies" : "[\"Default Policy\"]"
-        }
-      } ],
       "scopes" : [ ],
       "decisionStrategy" : "UNANIMOUS"
     }
@@ -847,28 +829,6 @@
         "attributes" : { },
         "_id" : "7b2a591f-203a-413a-9d9f-defdf1b5e40a",
         "uris" : [ "/*" ]
-      } ],
-      "policies" : [ {
-        "id" : "2d58d4c1-2854-41bd-8275-1e537b651cca",
-        "name" : "Default Policy",
-        "description" : "A policy that grants access only for users within this realm",
-        "type" : "js",
-        "logic" : "POSITIVE",
-        "decisionStrategy" : "AFFIRMATIVE",
-        "config" : {
-          "code" : "// by default, grants any permission associated with this policy\n$evaluation.grant();\n"
-        }
-      }, {
-        "id" : "80fe16e6-0c61-420f-8265-bd562718b1d6",
-        "name" : "Default Permission",
-        "description" : "A permission that applies to the default resource type",
-        "type" : "resource",
-        "logic" : "POSITIVE",
-        "decisionStrategy" : "UNANIMOUS",
-        "config" : {
-          "defaultResourceType" : "urn:bank-notification:resources:default",
-          "applyPolicies" : "[\"Default Policy\"]"
-        }
       } ],
       "scopes" : [ ],
       "decisionStrategy" : "UNANIMOUS"
@@ -966,28 +926,6 @@
         "_id" : "d935a3ca-ad71-4046-b9a8-476a356fad75",
         "uris" : [ "/*" ]
       } ],
-      "policies" : [ {
-        "id" : "a6eff7bd-9ab7-4c4e-afbf-2ba09b9e8467",
-        "name" : "Default Policy",
-        "description" : "A policy that grants access only for users within this realm",
-        "type" : "js",
-        "logic" : "POSITIVE",
-        "decisionStrategy" : "AFFIRMATIVE",
-        "config" : {
-          "code" : "// by default, grants any permission associated with this policy\n$evaluation.grant();\n"
-        }
-      }, {
-        "id" : "675dc66c-52de-4b18-be0c-7e69c7161d9e",
-        "name" : "Default Permission",
-        "description" : "A permission that applies to the default resource type",
-        "type" : "resource",
-        "logic" : "POSITIVE",
-        "decisionStrategy" : "UNANIMOUS",
-        "config" : {
-          "defaultResourceType" : "urn:bank-transfers:resources:default",
-          "applyPolicies" : "[\"Default Policy\"]"
-        }
-      } ],
       "scopes" : [ ],
       "decisionStrategy" : "UNANIMOUS"
     }
@@ -1016,6 +954,7 @@
     "frontchannelLogout" : true,
     "protocol" : "openid-connect",
     "attributes" : {
+      "post.logout.redirect.uris": "http://localhost:8080/*",
       "oidc.ciba.grant.enabled" : "false",
       "client.secret.creation.time" : "1796224415",
       "backchannel.logout.session.required" : "true",
