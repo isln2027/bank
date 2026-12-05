@@ -1,0 +1,19 @@
+account:
+  api:
+    path: http://localhost:8085
+logging:
+  level:
+    org.springframework.cloud.contract: DEBUG
+    com.github.tomakehurst.wiremock: DEBUG
+    org.apache.http.wire: DEBUG
+spring:
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
+    discovery:
+      enabled: false

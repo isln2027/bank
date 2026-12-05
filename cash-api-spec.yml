@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: Cash api
+  version: 1.0.0
+paths:
+  /:
+    post:
+      tags:
+        - cash
+      summary: Действие с наличными
+      operationId: preform
+      requestBody:
+        description: Запрос на совершение операции
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CashActionRequest'
+      responses:
+        '200':
+          description: Успешный ответ
+
+components:
+  schemas:
+    CashActionRequest:
+      type: object
+      properties:
+        login:
+          type: string
+        amount:
+          type: integer
+          format: int64
+        action:
+          type: String
+          enum:
+            - DEPOSIT
+            - WITHDRAW
+
+      required:
+        - login
+        - amount
+        - action
