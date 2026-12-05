@@ -29,6 +29,6 @@ RUN ./mvnw -B clean package -DskipTests -pl transfer -am
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-COPY --from=build /app/transfer/target/*.jar app.jar
+COPY --from=build /app/transfer/target/transfer-0.0.1-SNAPSHOT.jar app.jar
 EXPOSE 8181
 ENTRYPOINT ["java", "-jar", "app.jar"]
