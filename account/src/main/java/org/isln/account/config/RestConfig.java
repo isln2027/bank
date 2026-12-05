@@ -31,7 +31,7 @@ public class RestConfig {
     public RestClient.Builder loadBalancedRestClientBuilder(OAuth2AuthorizedClientManager authorizedClientManager) {
         OAuth2ClientHttpRequestInterceptor oauth2Interceptor =
                 new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
-        oauth2Interceptor.setClientRegistrationIdResolver(request -> "notification-client");
+        oauth2Interceptor.setClientRegistrationIdResolver(request -> "accounts-client");
         return RestClient.builder().requestInterceptor(oauth2Interceptor);
     }
 

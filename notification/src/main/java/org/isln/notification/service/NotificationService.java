@@ -10,6 +10,7 @@ import org.isln.notification.model.BankEvent;
 import org.isln.notification.service.sender.BankNotification;
 import org.isln.notification.service.sender.NotificationSender;
 import org.springframework.security.access.annotation.Secured;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -18,7 +19,7 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
     private final List<NotificationSender> senders;
 
-    @Secured("SERVICE")
+    @PreAuthorize("hasRole('NOTIFY')")
     public void sendNotifications(BankEvent event) {
         senders.forEach(sender -> sender.send(getNotification(event)));
     }

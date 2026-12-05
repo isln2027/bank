@@ -31,7 +31,7 @@ public class AccountService {
     }
 
     @Transactional
-    @PreAuthorize("hasRole('SERVICE')")
+    @PreAuthorize("hasRole('BALANCE_WRITE')")
     public void updateBalance(String login, Long delta) {
         Account account = getByLogin(login);
         account.updateBalance(delta);

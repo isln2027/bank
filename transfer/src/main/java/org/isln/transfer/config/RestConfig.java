@@ -35,19 +35,18 @@ public class RestConfig {
     @LoadBalanced
     @Scope("prototype")
     @Primary
-    public RestClient.Builder loadBalancedRestClientBuilder() {
-        return RestClient.builder();
+    public RestClient.Builder loadBalancedRestClientBuilder(OAuth2AuthorizedClientManager authorizedClientManager) {
+        OAuth2ClientHttpRequestInterceptor oauth2Interceptor =
+                new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
+        oauth2Interceptor.setClientRegistrationIdResolver(request -> "transfer-client");
+        return RestClient.builder().requestInterceptor(oauth2Interceptor);
     }
 
     @Bean
-    public AccountsApi accountsApi(RestClient.Builder builder, OAuth2AuthorizedClientManager authorizedClientManager) {
-        OAuth2ClientHttpRequestInterceptor oauth2Interceptor =
-                new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
-        oauth2Interceptor.setClientRegistrationIdResolver(request -> "account-client");
+    public AccountsApi accountsApi(RestClient.Builder builder) {
         return new AccountsApi(
                 new org.isln.account.ApiClient(
                         builder.clone()
-                                .requestInterceptor(oauth2Interceptor)
                                 .baseUrl(accountApiBasePath)
                                 .defaultStatusHandler(HttpStatusCode::is4xxClientError, accountCodeHandler())
                                 .build()
@@ -56,16 +55,9 @@ public class RestConfig {
     }
 
     @Bean
-    public NotificationApi notificationApi(RestClient.Builder builder, OAuth2AuthorizedClientManager authorizedClientManager) {
-        OAuth2ClientHttpRequestInterceptor oauth2Interceptor =
-                new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
-        oauth2Interceptor.setClientRegistrationIdResolver(request -> "notification-client");
+    public NotificationApi notificationApi(RestClient.Builder builder) {
         return new NotificationApi(
-                new org.isln.notification.ApiClient(
-                        builder.clone()
-                                .requestInterceptor(oauth2Interceptor)
-                                .baseUrl(notificationApiPath).build()
-                )
+                new org.isln.notification.ApiClient(builder.clone().baseUrl(notificationApiPath).build())
         );
     }
 
