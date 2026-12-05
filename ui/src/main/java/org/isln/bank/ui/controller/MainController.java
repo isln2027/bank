@@ -14,6 +14,8 @@ import org.isln.bank.ui.controller.dto.CashAction;
 import org.isln.bank.ui.exception.AccountServiceException;
 import org.isln.bank.ui.exception.CashServiceException;
 import org.isln.bank.ui.exception.InsufficientFundsException;
+import org.isln.bank.ui.exception.InvalidAmountException;
+import org.isln.bank.ui.exception.InvalidRecipientException;
 import org.isln.bank.ui.exception.TransferServiceException;
 import org.isln.bank.ui.service.BankFacade;
 import org.isln.bank.ui.service.DataConverter;
@@ -142,6 +144,21 @@ public class MainController {
     public String handle(AccountServiceException error, Model model) {
         log.warn("Service error", error);
         model.addAttribute("errors", "Аккаунт недоступен");
+        return "main";
+    }
+
+    @ExceptionHandler(InvalidRecipientException.class)
+    public String handle(InvalidRecipientException error, Model model) {
+        log.warn("Service error", error);
+        model.addAttribute("errors", "Нельзя сделать перевод себе");
+        return "main";
+    }
+
+
+    @ExceptionHandler(InvalidAmountException.class)
+    public String handle(InvalidAmountException error, Model model) {
+        log.warn("Service error", error);
+        model.addAttribute("errors", "Сумма должна быть положительной");
         return "main";
     }
 }

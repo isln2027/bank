@@ -6,6 +6,7 @@ import org.isln.account.model.BalanceUpdateDto;
 import org.isln.cash.client.AccountClient;
 import org.isln.cash.controller.CashAction;
 import org.isln.cash.controller.CashActionRequest;
+import org.isln.cash.exception.InvalidCashAmount;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CashService {
     private final AccountClient accountClient;
-    private final  NotificationService notificationService;
+    private final NotificationService notificationService;
 
     @PreAuthorize("hasRole('USER') and #action.login == authentication.name")
     public void perform(CashActionRequest action) {
@@ -34,6 +35,9 @@ public class CashService {
     private void validate(CashActionRequest request) {
         if (request.action() == null || request.login() == null || request.amount() == null) {
             throw new IllegalArgumentException("All arguments are required");
+        }
+        if (request.amount() <= 0) {
+            throw new InvalidCashAmount("Value must be positive");
         }
     }
 }
