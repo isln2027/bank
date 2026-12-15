@@ -1,0 +1,20 @@
+server:
+  port: 8182
+spring:
+  application:
+    name: cash
+  cloud:
+    consul:
+      enabled: false
+      discovery:
+        enabled: false
+        register: false
+      config:
+        enabled: false
+
+account:
+  api:
+    path: http://localhost:8085
+notification:
+  api:
+    path: http://localhost:8183

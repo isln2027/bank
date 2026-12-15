@@ -1,0 +1,33 @@
+server:
+  port: 8181
+spring:
+  application:
+    name: transfer
+  config:
+    import: consul:${CONSUL_HOST:localhost}:${CONSUL_PORT:8500}
+  cloud:
+    consul:
+      enabled: true
+      discovery:
+        enabled: true
+        register: true
+      config:
+        data-key: data
+        enabled: true
+        defaultContext: application
+        format: YAML
+
+#logging:
+#  level:
+#    root: DEBUG
+
+logging:
+  level:
+    org.springframework.cloud.consul: DEBUG
+    org.springframework.cloud.consul.config: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

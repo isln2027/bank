@@ -1,0 +1,57 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/bank
+  cloud:
+    consul:
+      config:
+        enabled: true
+        defaultContext: application
+        format: YAML
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: account-service
+              uri: lb://account
+              predicates:
+                - Path=/account/**
+              filters:
+                - RewritePath=/account/?(?<segment>.*), /$\{segment}
+                - name: JwtTokenRelay
+            - id: cash-service
+              uri: lb://cash
+              predicates:
+                - Path=/cash/**
+              filters:
+                - RewritePath=/cash/?(?<segment>.*), /$\{segment}
+                - name: JwtTokenRelay
+            - id: transfer-service
+              uri: lb://transfer
+              predicates:
+                - Path=/transfer/**
+              filters:
+                - RewritePath=/transfer/?(?<segment>.*), /$\{segment}
+                - name: JwtTokenRelay
+            - id: notification-service
+              uri: lb://notification
+              predicates:
+                - Path=/notification/**
+              filters:
+                - RewritePath=/notification/?(?<segment>.*), /$\{segment}
+                - name: JwtTokenRelay
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  level:
+    root: INFO
+    ru.practicum.bank.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.security: DEBUG
+    org.isln.gateway.filter: DEBUG
