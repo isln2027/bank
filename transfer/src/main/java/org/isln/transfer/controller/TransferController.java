@@ -35,7 +35,7 @@ public class TransferController implements TransferApi {
         return ResponseEntity.unprocessableContent().build();
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
+    @ExceptionHandler(InvalidAmountException.class)
     public ResponseEntity<Void> handle(InvalidAmountException invalidAmountException) {
         return ResponseEntity.badRequest().build();
     }
