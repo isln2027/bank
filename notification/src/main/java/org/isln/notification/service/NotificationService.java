@@ -15,8 +15,12 @@ import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 public class NotificationService {
+    public NotificationService(List<NotificationSender> senders) {
+        this.senders = senders;
+    }
+
     private final List<NotificationSender> senders;
 
 // for console producer
@@ -24,7 +28,7 @@ public class NotificationService {
 //            topics = "notifications",
 //            properties = {
 //                    "spring.json.value.default.type=org.isln.notification.dto.BankEvent",
-//                    "spring.json.use.type.headers=false"
+//                    "spring.kafka.consumer.auto-offset-reset=earliest"
 //            }
 //    )
     @KafkaListener(topics = "notifications")
