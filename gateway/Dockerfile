@@ -19,12 +19,13 @@ COPY ui/pom.xml ./ui/pom.xml
 COPY account-api-spec.yml ./account-api-spec.yml
 COPY cash-api-spec.yml ./cash-api-spec.yml
 COPY transfer-api-spec.yml ./transfer-api-spec.yml
-COPY notification-api-spec.yml ./notification-api-spec.yml
+COPY kafka-api/pom.xml ./kafka-api/pom.xml
 
 RUN chmod +x mvnw
 RUN ./mvnw dependency:go-offline -B -pl gateway -am
 
 COPY gateway/src ./gateway/src
+COPY kafka-api/src ./kafka-api/src
 RUN ./mvnw -B clean package -DskipTests -pl gateway -am
 
 FROM eclipse-temurin:21-jre-alpine

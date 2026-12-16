@@ -28,10 +28,6 @@ spring:
         persistence:
           create-database-schemas: true
 
-notification:
-  api:
-    path: http://localhost:8183
-
 logging:
   level:
     root: INFO

@@ -1,7 +1,5 @@
 package org.isln.cash.contract;
 
-import java.math.BigDecimal;
-
 import org.assertj.core.api.Assertions;
 import org.isln.account.model.BalanceUpdateDto;
 import org.isln.cash.client.AccountClient;

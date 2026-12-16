@@ -5,16 +5,21 @@ import java.util.Map;
 
 import tools.jackson.databind.json.JsonMapper;
 
+import org.apache.kafka.clients.producer.MockProducer;
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.isln.account.model.BalanceUpdateDto;
 import org.isln.cash.client.AccountClient;
+import org.isln.cash.contract.KafkaTestConfiguration;
 import org.isln.cash.controller.CashAction;
 import org.isln.cash.controller.CashActionRequest;
+import org.isln.notification.dto.BankEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
@@ -29,6 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Import(KafkaTestConfiguration.class)
 public class CashServiceTest {
     @Autowired
     private MockMvc mockMvc;
@@ -36,6 +42,8 @@ public class CashServiceTest {
     private AccountClient accountClient;
     @MockitoBean
     private JwtDecoder jwtDecoder;
+    @Autowired
+    private MockProducer<String, BankEvent> mockProducer;
 
     private final JsonMapper mapper = JsonMapper.builder().build();
 
@@ -56,6 +64,11 @@ public class CashServiceTest {
         BalanceUpdateDto balanceUpdateDto = requestCaptor.getValue();
         assertThat(balanceUpdateDto.getLogin()).isEqualTo("login");
         assertThat(balanceUpdateDto.getDelta()).isEqualByComparingTo(100L);
+        List<ProducerRecord<String, BankEvent>> history = mockProducer.history();
+        assertThat(history).hasSize(1);
+        BankEvent message = history.getFirst().value();
+        assertThat(message.getRecipient()).isEqualTo("login");
+        assertThat(message.getMessage()).isNotNull();
     }
 
     @Test
