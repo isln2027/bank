@@ -1,0 +1,1 @@
+docker exec consul consul kv export > ./configuration/consul/service-configs.json
