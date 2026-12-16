@@ -59,6 +59,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+    volumes:
+      - kafka1_data:/var/lib/kafka/data
 
   kafka2:
     image: apache/kafka:4.0.0
@@ -80,6 +82,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+    volumes:
+      - kafka2_data:/var/lib/kafka/data
 
   kafka3:
     image: apache/kafka:4.0.0
@@ -101,6 +105,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+    volumes:
+      - kafka3_data:/var/lib/kafka/data
 
   ui:
     container_name: ui
@@ -180,3 +186,6 @@ services:
       - "8183:8183"
 volumes:
   db-data:
+  kafka1_data:
+  kafka2_data:
+  kafka3_data:
