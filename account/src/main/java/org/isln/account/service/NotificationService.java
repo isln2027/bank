@@ -23,9 +23,4 @@ public class NotificationService {
                         .setMessage("изменились данные пользователя")
         );
     }
-
-    @Scheduled(fixedDelay = 1000)
-    public void ping() {
-        notifyDetailsChanged(new AccountUpdateDto().login("ping"));
-    }
 }
