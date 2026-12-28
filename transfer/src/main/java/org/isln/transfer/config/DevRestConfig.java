@@ -1,10 +1,8 @@
 package org.isln.transfer.config;
 
 import org.isln.account.client.AccountsApi;
-import org.isln.notification.client.NotificationApi;
 import org.isln.transfer.exception.InsufficientFundsException;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -18,8 +16,6 @@ import org.springframework.web.client.RestClient;
 public class DevRestConfig {
     @Value("${account.api.path}")
     private String accountApiBasePath;
-    @Value("${notification.api.path}")
-    private String notificationApiPath;
 
     @Bean
     @Primary
@@ -35,16 +31,6 @@ public class DevRestConfig {
                                 .baseUrl(accountApiBasePath)
                                 .defaultStatusHandler(HttpStatusCode::is4xxClientError, accountCodeHandler())
                                 .build()
-                )
-        );
-    }
-
-    @Bean
-    public NotificationApi notificationApi(RestClient.Builder builder) {
-        return new NotificationApi(
-                new org.isln.notification.ApiClient(
-                        builder.clone()
-                                .baseUrl(notificationApiPath).build()
                 )
         );
     }

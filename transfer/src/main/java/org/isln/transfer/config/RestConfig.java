@@ -1,7 +1,6 @@
 package org.isln.transfer.config;
 
 import org.isln.account.client.AccountsApi;
-import org.isln.notification.client.NotificationApi;
 import org.isln.transfer.exception.AccountNotFoundException;
 import org.isln.transfer.exception.InsufficientFundsException;
 import org.springframework.beans.factory.annotation.Value;
@@ -51,13 +50,6 @@ public class RestConfig {
                                 .defaultStatusHandler(HttpStatusCode::is4xxClientError, accountCodeHandler())
                                 .build()
                 )
-        );
-    }
-
-    @Bean
-    public NotificationApi notificationApi(RestClient.Builder builder) {
-        return new NotificationApi(
-                new org.isln.notification.ApiClient(builder.clone().baseUrl(notificationApiPath).build())
         );
     }
 

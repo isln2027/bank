@@ -2,7 +2,6 @@ package org.isln.cash.config;
 
 import org.isln.account.client.AccountsApi;
 import org.isln.cash.exception.InsufficientFundsException;
-import org.isln.notification.client.NotificationApi;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
@@ -51,12 +50,6 @@ public class RestConfig {
                                 .build()
                 )
         );
-    }
-
-    @Bean
-    public NotificationApi notificationApi(RestClient.Builder builder) {
-        return new NotificationApi(
-                new org.isln.notification.ApiClient(builder.clone().baseUrl(notificationApiPath).build()));
     }
 
     @Bean

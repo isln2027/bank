@@ -20,6 +20,7 @@
         <module>transfer</module>
         <module>notification</module>
         <module>gateway</module>
+        <module>kafka-api</module>
     </modules>
 
     <properties>

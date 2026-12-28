@@ -5,7 +5,10 @@ import java.util.Map;
 
 import tools.jackson.databind.json.JsonMapper;
 
+import org.apache.kafka.clients.producer.MockProducer;
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.isln.account.model.BalanceUpdateDto;
+import org.isln.notification.dto.BankEvent;
 import org.isln.transfer.client.AccountClient;
 import org.isln.transfer.model.TransferRequest;
 import org.junit.jupiter.api.Test;
@@ -14,6 +17,7 @@ import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
@@ -28,6 +32,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Import(KafkaTestConfiguration.class)
 public class TransferServiceTest {
     @Autowired
     private MockMvc mockMvc;
@@ -35,6 +40,8 @@ public class TransferServiceTest {
     private AccountClient accountClient;
     @MockitoBean
     private JwtDecoder jwtDecoder;
+    @Autowired
+    private MockProducer<String, BankEvent> mockProducer;
 
     private final JsonMapper mapper = JsonMapper.builder().build();
 
@@ -61,6 +68,12 @@ public class TransferServiceTest {
         BalanceUpdateDto deposit = balanceUpdates.get(1);
         assertThat(deposit.getLogin()).isEqualTo("another");
         assertThat(deposit.getDelta()).isEqualByComparingTo(100L);
+
+        List<ProducerRecord<String, BankEvent>> history = mockProducer.history();
+        assertThat(history).hasSize(1);
+        BankEvent message = history.getFirst().value();
+        assertThat(message.getRecipient()).isEqualTo("login");
+        assertThat(message.getMessage()).isNotNull();
     }
 
     private static SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor jwtToken() {
