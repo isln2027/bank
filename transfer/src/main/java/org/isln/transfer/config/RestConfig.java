@@ -4,6 +4,7 @@ import org.isln.account.client.AccountsApi;
 import org.isln.transfer.exception.AccountNotFoundException;
 import org.isln.transfer.exception.InsufficientFundsException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.restclient.autoconfigure.RestClientBuilderConfigurer;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Bean;
@@ -34,11 +35,14 @@ public class RestConfig {
     @LoadBalanced
     @Scope("prototype")
     @Primary
-    public RestClient.Builder loadBalancedRestClientBuilder(OAuth2AuthorizedClientManager authorizedClientManager) {
+    public RestClient.Builder loadBalancedRestClientBuilder(
+            OAuth2AuthorizedClientManager authorizedClientManager,
+            RestClientBuilderConfigurer configurer) {
         OAuth2ClientHttpRequestInterceptor oauth2Interceptor =
                 new OAuth2ClientHttpRequestInterceptor(authorizedClientManager);
         oauth2Interceptor.setClientRegistrationIdResolver(request -> "transfer-client");
-        return RestClient.builder().requestInterceptor(oauth2Interceptor);
+        RestClient.Builder builder = configurer.configure(RestClient.builder());
+        return builder.requestInterceptor(oauth2Interceptor);
     }
 
     @Bean
