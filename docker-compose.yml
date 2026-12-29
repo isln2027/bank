@@ -1,33 +1,4 @@
 services:
-  trace:
-    container_name: zipkin
-    image: openzipkin/zipkin:3.5
-    restart: always
-    ports:
-      - "9411:9411"
-
-  prometheus:
-    image: prom/prometheus
-    container_name: prometheus
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./prometheus:/etc/prometheus
-
-  grafana:
-    image: grafana/grafana
-    container_name: grafana
-    ports:
-      - "3000:3000"
-    depends_on:
-      - prometheus
-
-  alert-manager:
-    image: prom/alertmanager
-    container_name: alertmanager
-    ports:
-      - "9093:9093"
-
   db:
     container_name: postgres
     image: postgres:17.5
@@ -40,6 +11,7 @@ services:
       - db-data:/var/lib/postgresql/data
     ports:
       - "${DB_PORT}:5432"
+
   consul:
     container_name: consul
     image: consul:1.15.4
@@ -201,6 +173,7 @@ services:
       CONSUL_PORT: 8500
     ports:
       - "8182:8182"
+
   notification:
     container_name: notification
     image: notification
@@ -213,6 +186,36 @@ services:
       CONSUL_PORT: 8500
     ports:
       - "8183:8183"
+
+  trace:
+    container_name: zipkin
+    image: openzipkin/zipkin:3.5
+    restart: always
+    ports:
+      - "9411:9411"
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus:/etc/prometheus
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  alert-manager:
+    image: prom/alertmanager
+    container_name: alertmanager
+    ports:
+      - "9093:9093"
+
 volumes:
   db-data:
   kafka1_data:
