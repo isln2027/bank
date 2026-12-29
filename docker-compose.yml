@@ -1,4 +1,11 @@
 services:
+  trace:
+    container_name: zipkin
+    image: openzipkin/zipkin:3.5
+    restart: always
+    ports:
+      - "9411:9411"
+
   db:
     container_name: postgres
     image: postgres:17.5

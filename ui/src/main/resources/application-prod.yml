@@ -1,6 +1,9 @@
 server:
   port: 8080
 spring:
+  zipkin:
+    sender:
+      type: web
   application:
     name: ui
   config:
@@ -19,5 +22,12 @@ spring:
 
 logging:
   level:
-    org.springframework.cloud.consul: DEBUG
-    org.springframework.cloud.consul.config: TRACE
+    zipkin2: DEBUG
+    brave: DEBUG
+    org.springframework.boot.actuate.autoconfigure.tracing: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

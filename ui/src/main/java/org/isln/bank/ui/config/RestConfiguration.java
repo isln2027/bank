@@ -7,6 +7,7 @@ import org.isln.bank.ui.exception.InsufficientFundsException;
 import org.isln.cash.client.CashApi;
 import org.isln.transfer.client.TransferApi;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.restclient.autoconfigure.RestClientBuilderConfigurer;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Bean;
@@ -30,8 +31,12 @@ public class RestConfiguration {
     @Scope("prototype")
     @Primary
     @Profile("prod")
-    public RestClient.Builder loadBalancedRestClientBuilder(OAuth2ClientHttpRequestInterceptor oauth2interceptor) {
-        return RestClient.builder().requestInterceptor(oauth2interceptor);
+    public RestClient.Builder loadBalancedRestClientBuilder(
+            OAuth2ClientHttpRequestInterceptor oauth2interceptor,
+            RestClientBuilderConfigurer configurer
+    ) {
+        RestClient.Builder builder = configurer.configure(RestClient.builder());
+        return builder.requestInterceptor(oauth2interceptor);
     }
 
     @Bean
