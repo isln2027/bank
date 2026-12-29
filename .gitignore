@@ -11,3 +11,4 @@ target/
 .mvn/*
 !.mvn/wrapper/
 !.mvn/wrapper/maven-wrapper.properties
+/opencode.jsonc
