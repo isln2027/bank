@@ -1,0 +1,11 @@
+groups:
+  - name: cash.rules
+    rules:
+      - alert: TooManyFailedWithdrawals
+        expr: increase(cash_withdraw_failed_total[1m]) > 3
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Много безуспешных попыток снять деньги со счета"
+          description: "Больше 3 безуспешных попыток снятия в течение последней минуты."

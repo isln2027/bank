@@ -1,0 +1,37 @@
+scrape_configs:
+  - job_name: "account"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["account:8180"]
+        labels:
+          app: "account"
+  - job_name: "transfer"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: [ "transfer:8181" ]
+        labels:
+          app: "transfer"
+  - job_name: "cash"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: [ "cash:8182" ]
+        labels:
+          app: "cash"
+  - job_name: "ui"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: [ "ui:8080" ]
+        labels:
+          app: "ui"
+rule_files:
+  - "alerts.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alert-manager:9093"
