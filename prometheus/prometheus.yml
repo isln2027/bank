@@ -27,6 +27,13 @@ scrape_configs:
       - targets: [ "ui:8080" ]
         labels:
           app: "ui"
+  - job_name: "notification"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 15s
+    static_configs:
+      - targets: [ "notification:8183" ]
+        labels:
+          app: "notification"
 rule_files:
   - "alerts.yml"
 

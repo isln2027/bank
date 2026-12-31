@@ -1,5 +1,7 @@
 package org.isln.transfer.service;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 
 import org.isln.account.model.BalanceUpdateDto;
@@ -15,15 +17,25 @@ import org.springframework.stereotype.Service;
 public class TransferService {
     private final AccountClient accountClient;
     private final NotificationClient notificationClient;
+    private final MeterRegistry meterRegistry;
 
     @PreAuthorize("hasRole('USER') and #request.from == authentication.name")
     public void transfer(TransferRequest request) {
-        validate(request);
         Long amount = request.getAmount();
         String from = request.getFrom();
         String to = request.getTo();
-        accountClient.updateBalance(new BalanceUpdateDto().login(from).delta(-amount));
-        accountClient.updateBalance(new BalanceUpdateDto().login(to).delta(amount));
+        try {
+            validate(request);
+            accountClient.updateBalance(new BalanceUpdateDto().login(from).delta(-amount));
+            accountClient.updateBalance(new BalanceUpdateDto().login(to).delta(amount));
+        } catch (Exception e) {
+            Counter.builder("cash_transfer_failed")
+                    .tag("from", request.getFrom())
+                    .tag("to", request.getTo())
+                    .register(meterRegistry)
+                    .increment();
+            throw e;
+        }
         notificationClient.sendTransferNotification(from, to, amount);
     }
 
