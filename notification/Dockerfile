@@ -6,6 +6,7 @@ COPY mvnw .
 COPY pom.xml .
 COPY lombok.config .
 COPY .mvn .mvn
+COPY src ./src
 
 COPY notification/pom.xml ./notification/pom.xml
 COPY lombok.config ./notification/lombok.config

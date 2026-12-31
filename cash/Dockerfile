@@ -6,6 +6,7 @@ COPY mvnw .
 COPY pom.xml .
 COPY lombok.config .
 COPY .mvn .mvn
+COPY src ./src
 
 COPY cash/pom.xml ./cash/pom.xml
 COPY lombok.config ./cash/lombok.config
